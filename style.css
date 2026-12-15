@@ -519,3 +519,143 @@ dialog::backdrop{background:rgba(10,20,16,.62);backdrop-filter:blur(3px)}
     animation: none !important;
   }
 }
+/* ============ SECTION CATÉGORIES HORIZONTALES ============ */
+
+.categories-section {
+  padding: 4rem 0;
+  background: #f5efe3;
+  overflow: hidden;
+}
+
+.categories-wrapper {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.categories-track {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: .3rem .1rem 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categories-track::-webkit-scrollbar {
+  display: none;
+}
+
+.category-card {
+  position: relative;
+  flex: 0 0 250px;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 4px;
+  scroll-snap-align: start;
+  background: var(--green);
+  display: block;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.08);
+}
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 25, 20, .88),
+    rgba(10, 25, 20, .05) 75%
+  );
+}
+
+.category-overlay {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: 20px;
+  right: 15px;
+  color: white;
+}
+
+.category-overlay span {
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.category-overlay h3 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+  margin: .2rem 0;
+}
+
+.category-overlay b {
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cat-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--green);
+  border: 1px solid var(--line);
+  font-size: 1.6rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+  transition: .2s;
+}
+
+.cat-arrow:hover {
+  background: var(--green);
+  color: white;
+}
+
+.cat-prev {
+  left: -18px;
+}
+
+.cat-next {
+  right: -18px;
+}
+
+@media(max-width:760px) {
+  .categories-section {
+    padding: 3rem 0;
+  }
+
+  .category-card {
+    flex: 0 0 72%;
+    height: 320px;
+  }
+
+  .cat-arrow {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .categories-track {
+    scroll-behavior: auto;
+  }
+}
