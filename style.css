@@ -203,3 +203,319 @@ dialog::backdrop{background:rgba(10,20,16,.62);backdrop-filter:blur(3px)}
   .card-media::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ==========================================
+   ASSALATFES — VIDEO HERO + PANIER
+========================================== */
+
+/* Vidéo d'accueil */
+.hero {
+  background: #16201c;
+  min-height: 78vh;
+  isolation: isolate;
+}
+
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 20, 16, .72),
+    rgba(10, 20, 16, .35),
+    rgba(10, 20, 16, .55)
+  );
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 92%);
+}
+
+/* Bouton panier */
+.cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--gold);
+  color: var(--green);
+  padding: 9px 15px;
+  border-radius: 99px;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  transition: .25s;
+  white-space: nowrap;
+}
+
+.cart-trigger:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.cart-count {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: white;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+/* Boutons cartes */
+.card-link {
+  display: block;
+}
+
+.card-add {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  background: var(--green);
+  color: white;
+  border: 1px solid var(--green);
+  font-size: .76rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+.card-add:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.card-add:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Bouton ajouter au panier sur fiche produit */
+.cart-add-product {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 1.1rem;
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: transparent;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .85rem;
+  transition: .25s;
+}
+
+.cart-add-product:hover {
+  background: var(--green);
+  color: white;
+}
+
+.cart-feedback {
+  min-height: 0;
+  font-size: .85rem;
+  color: var(--ok);
+  margin-top: 8px;
+}
+
+.cart-feedback.visible {
+  min-height: 24px;
+}
+
+/* Contenu du panier */
+.cart-empty {
+  text-align: center;
+  padding: 2.5rem .5rem;
+}
+
+.cart-empty h3 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  color: var(--green);
+  margin: .7rem 0;
+}
+
+.cart-empty p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.cart-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 12px;
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-thumb {
+  width: 75px;
+  height: 100px;
+  background: var(--sand);
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-details {
+  min-width: 0;
+}
+
+.cart-details strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--green);
+}
+
+.cart-details small {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.cart-price {
+  color: var(--green);
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.cart-subtotal {
+  grid-column: 2;
+  color: var(--green);
+  font-size: .85rem;
+  margin-top: -5px;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.cart-controls button:not(.cart-remove) {
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 3px;
+}
+
+.cart-controls button:hover {
+  border-color: var(--gold);
+}
+
+.cart-controls span {
+  font-size: .85rem;
+}
+
+.cart-remove {
+  color: var(--danger);
+  font-size: .75rem;
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.3rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--green);
+}
+
+.cart-total strong {
+  font-size: 1.3rem;
+}
+
+.cart-form-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--green);
+  margin-bottom: 1rem;
+}
+
+#cartDlg {
+  z-index: 100;
+}
+
+#cartDlg .order-btn {
+  margin-bottom: 10px;
+}
+
+/* Responsive panier et accueil */
+@media(max-width:760px) {
+  .hero {
+    min-height: 75vh;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .cart-trigger {
+    padding: 7px 9px;
+    font-size: .75rem;
+  }
+
+  .cart-trigger > span:first-of-type {
+    display: none;
+  }
+
+  .cart-item {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .cart-thumb {
+    width: 65px;
+    height: 90px;
+  }
+
+  .cart-subtotal {
+    grid-column: 2;
+  }
+
+  .card-add {
+    font-size: .68rem;
+    padding: 9px 4px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .hero video {
+    animation: none !important;
+  }
+}
