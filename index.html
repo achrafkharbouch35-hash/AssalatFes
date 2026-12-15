@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AssalatFes — Tenues traditionnelles marocaines pour homme</title>
-<meta name="description" content="AssalatFes : jabador, caftan, djellaba et gandoura pour homme, confectionnés à Fès avec des tissus et des finitions de qualité.">
+<meta name="description" content="AssalatFes : jabador, caftan, djellaba et gandoura pour homme, confectionnés à Fès.">
 <meta name="theme-color" content="#12392f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,19 +26,25 @@
       <a href="#catalogue" data-go="djellaba">Djellaba</a>
       <a href="#histoire">Notre histoire</a>
     </nav>
+
     <a class="logo" href="index.html" aria-label="AssalatFes — accueil">
       <b>AssalatFes</b><small>أصالة فاس</small>
     </a>
+
     <div class="header-actions">
       <a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a>
+      <button class="cart-trigger" type="button" onclick="Cart.open()" aria-label="Ouvrir le panier">
+        ♧ <span>Panier</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <!-- Mettez votre film d'ambiance dans assets/hero.mp4 -->
     <video id="heroVideo" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hero-overlay"></div>
     <div class="hero-inner">
       <div class="eyebrow">Collection Homme</div>
       <h1>L'élégance marocaine, cousue à Fès</h1>
@@ -72,11 +79,15 @@
       <div>
         <div class="eyebrow">Notre histoire</div>
         <h2>Le savoir-faire de Fès, pour l'homme d'aujourd'hui</h2>
-        <p>Fès est depuis des siècles la ville de la passementerie, de la broderie et de la couture fine. AssalatFes — « l'authenticité de Fès » — rassemble des artisans qui perpétuent ces gestes : col mao monté à la main, sfifa et aakads posés un à un.</p>
+        <p>Fès est depuis des siècles la ville de la passementerie, de la broderie et de la couture fine. AssalatFes rassemble des artisans qui perpétuent ces gestes.</p>
         <p>Chaque tenue est pensée pour durer et pour être transmise, avec des coupes modernes qui respectent la tradition.</p>
         <a class="btn ghost" href="#catalogue">Voir les modèles</a>
       </div>
-      <div class="story-art"><div style="text-align:center"><span>أصالة فاس</span><small>Fès · Maroc</small></div></div>
+      <div class="story-art">
+        <div style="text-align:center">
+          <span>أصالة فاس</span><small>Fès · Maroc</small>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -108,9 +119,19 @@
   <div class="container copy">© <span data-year></span> AssalatFes — Tous droits réservés</div>
 </footer>
 
+<!-- Panier -->
+<dialog id="cartDlg">
+  <div class="dlg-head">
+    <h3>Votre panier</h3>
+    <button class="dlg-x" type="button" onclick="Cart.close()">×</button>
+  </div>
+  <div class="dlg-body" id="cartBody"></div>
+</dialog>
+
 <script src="config.js"></script>
 <script src="products.js"></script>
 <script src="common.js"></script>
+<script src="cart.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
