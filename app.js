@@ -1,3 +1,4 @@
+
 /* ============ Page d'accueil : filtres + grille ============ */
 (function () {
   const grid = document.getElementById("grid");
@@ -11,7 +12,11 @@
       b.className = "chip" + (c.id === current ? " active" : "");
       b.textContent = c.label;
       b.type = "button";
-      b.addEventListener("click", () => { current = c.id; renderFilters(); renderGrid(); });
+      b.addEventListener("click", () => {
+        current = c.id;
+        renderFilters();
+        renderGrid();
+      });
       filters.appendChild(b);
     });
   }
@@ -21,59 +26,92 @@
   }
 
   function card(p) {
-    const a = document.createElement("a");
+    const a = document.createElement("div");
     a.className = "card";
-    a.href = "product.html?id=" + encodeURIComponent(p.id);
-    a.target = "_blank";              // s'ouvre dans un nouvel onglet
-    a.rel = "noopener";
-    a.setAttribute("aria-label", p.name + " — voir le produit");
+
+    const link = document.createElement("a");
+    link.href = "product.html?id=" + encodeURIComponent(p.id);
+    link.className = "card-link";
+    link.setAttribute("aria-label", p.name + " — voir le produit");
 
     const media = document.createElement("div");
     media.className = "card-media";
 
     const allSold = p.soldOut && p.sizes.every(s => p.soldOut.includes(s));
-    const badge = allSold ? ["Épuisé", "sold"] : p.oldPrice ? ["Promo", "promo"] : (p.badge && p.badge !== "Film") ? [p.badge, ""] : null;
-    if (badge) { const t = document.createElement("span"); t.className = "tag " + badge[1]; t.textContent = badge[0]; media.appendChild(t); }
+    const badge = allSold ? ["Épuisé", "sold"] :
+      p.oldPrice ? ["Promo", "promo"] :
+      (p.badge && p.badge !== "Film") ? [p.badge, ""] : null;
 
-    const el = mediaEl(p.cardMedia, p, { thumb: false });
+    if (badge) {
+      const t = document.createElement("span");
+      t.className = "tag " + badge[1];
+      t.textContent = badge[0];
+      media.appendChild(t);
+    }
+
+    const el = mediaEl(p.cardMedia, p);
     if (p.cardMedia.type === "video") {
       el.setAttribute("data-auto", "");
-      const f = document.createElement("span"); f.className = "film"; f.textContent = "▶ Film"; media.appendChild(f);
-      // sur ordinateur : lecture au survol aussi
+      const f = document.createElement("span");
+      f.className = "film";
+      f.textContent = "▶ Film";
+      media.appendChild(f);
     }
+
     media.appendChild(el);
+    link.appendChild(media);
 
     const info = document.createElement("div");
     info.className = "card-info";
-    info.innerHTML = '<div class="meta">' + p.pieces + '</div><h3>' + p.name + '</h3><div class="price">' + priceHTML(p) + '</div>';
+    info.innerHTML =
+      '<div class="meta">' + p.pieces + '</div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<div class="price">' + priceHTML(p) + '</div>';
 
-    a.append(media, info);
+    link.appendChild(info);
+    a.appendChild(link);
+
+    const add = document.createElement("button");
+    add.className = "card-add";
+    add.type = "button";
+    add.textContent = allSold ? "Épuisé" : "Ajouter au panier";
+    add.disabled = !!allSold;
+
+    add.addEventListener("click", () => {
+      window.location.href = "product.html?id=" + encodeURIComponent(p.id);
+    });
+
+    a.appendChild(add);
     return a;
   }
 
   function renderGrid() {
     grid.innerHTML = "";
     const list = PRODUCTS.filter(p => current === "all" || p.cat === current);
+
     if (!list.length) {
       grid.innerHTML = '<div class="empty">Aucun produit dans cette catégorie pour le moment.</div>';
       return;
     }
+
     list.forEach(p => grid.appendChild(card(p)));
     autoplayWhenVisible(grid);
   }
 
-  // Liens du menu qui filtrent directement
   document.querySelectorAll("[data-go]").forEach(a => {
     a.addEventListener("click", () => {
       current = a.getAttribute("data-go");
-      renderFilters(); renderGrid();
+      renderFilters();
+      renderGrid();
       document.querySelector(".nav")?.classList.remove("open");
     });
   });
 
-  // Vidéo du héros : ne casse pas si absente
   const hv = document.getElementById("heroVideo");
-  if (hv) hv.addEventListener("error", () => hv.remove(), { once: true });
+  if (hv) {
+    hv.addEventListener("error", () => hv.remove(), { once: true });
+    hv.play().catch(() => {});
+  }
 
   renderFilters();
   renderGrid();
