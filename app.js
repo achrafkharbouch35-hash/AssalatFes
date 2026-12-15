@@ -116,3 +116,28 @@
   renderFilters();
   renderGrid();
 })();
+/* ============ Défilement catégories ============ */
+
+(function () {
+  const track = document.getElementById("categoriesTrack");
+  const prev = document.getElementById("catPrev");
+  const next = document.getElementById("catNext");
+
+  if (!track) return;
+
+  function move(direction) {
+    const card = track.querySelector(".category-card");
+    if (!card) return;
+
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const distance = card.offsetWidth + gap;
+
+    track.scrollBy({
+      left: direction * distance,
+      behavior: "smooth"
+    });
+  }
+
+  prev?.addEventListener("click", () => move(-1));
+  next?.addEventListener("click", () => move(1));
+})();
