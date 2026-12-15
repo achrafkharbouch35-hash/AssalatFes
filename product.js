@@ -49,6 +49,10 @@
 
       <div class="hint" id="hint" role="alert"></div>
       <button class="btn dark order-btn" id="orderBtn" type="button">Commander</button>
+<button class="btn cart-add-product" id="addCartBtn" type="button">
+  + Ajouter au panier
+</button>
+<div class="cart-feedback" id="cartFeedback" aria-live="polite"></div>
 
       <div class="perks">
         <div>✦ Paiement à la livraison</div>
@@ -153,6 +157,34 @@
   };
 
   const orderBtn = document.getElementById("orderBtn");
+  /* ---------- Ajout au panier ---------- */
+const addCartBtn = document.getElementById("addCartBtn");
+
+addCartBtn.addEventListener("click", () => {
+  if (!size) {
+    hint.textContent = "Veuillez choisir une taille.";
+    sizesEl.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+    return;
+  }
+
+  const ok = Cart.add(p, size, qty);
+
+  if (ok) {
+    const feedback = document.getElementById("cartFeedback");
+    feedback.textContent = "✓ Produit ajouté à votre panier.";
+    feedback.classList.add("visible");
+
+    addCartBtn.textContent = "✓ Ajouté au panier";
+
+    setTimeout(() => {
+      addCartBtn.textContent = "+ Ajouter au panier";
+      feedback.classList.remove("visible");
+    }, 2200);
+  }
+});
   if (!available.length) { orderBtn.textContent = "Épuisé"; orderBtn.disabled = true; }
 
   /* ---------- Formulaire de commande ---------- */
