@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,10 +18,18 @@
 <header class="site-header">
   <div class="container header-row">
     <a href="index.html" class="wa-link" style="border-color:var(--line)">← Boutique</a>
+
     <a class="logo" href="index.html" aria-label="AssalatFes — accueil">
       <b>AssalatFes</b><small>أصالة فاس</small>
     </a>
-    <div class="header-actions"><a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+
+    <div class="header-actions">
+      <a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a>
+      <button class="cart-trigger" type="button" onclick="Cart.open()" aria-label="Ouvrir le panier">
+        ♧ <span>Panier</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -30,7 +39,7 @@
   <section class="more" id="more"></section>
 </main>
 
-<!-- ===== Formulaire de commande ===== -->
+<!-- Formulaire de commande directe -->
 <dialog id="orderDlg" aria-labelledby="dlgTitle">
   <div class="dlg-head">
     <h3 id="dlgTitle">Passer la commande</h3>
@@ -39,13 +48,25 @@
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
+<!-- Panier -->
+<dialog id="cartDlg">
+  <div class="dlg-head">
+    <h3>Votre panier</h3>
+    <button class="dlg-x" type="button" onclick="Cart.close()">×</button>
+  </div>
+  <div class="dlg-body" id="cartBody"></div>
+</dialog>
+
 <footer class="footer">
-  <div class="container copy" style="border:0;margin:0;padding-top:0">© <span data-year></span> AssalatFes — Tous droits réservés</div>
+  <div class="container copy" style="border:0;margin:0;padding-top:0">
+    © <span data-year></span> AssalatFes — Tous droits réservés
+  </div>
 </footer>
 
 <script src="config.js"></script>
 <script src="products.js"></script>
 <script src="common.js"></script>
+<script src="cart.js"></script>
 <script src="product.js"></script>
 </body>
 </html>
