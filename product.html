@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produit — AssalatFes</title>
+<meta name="theme-color" content="#12392f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce">Confection artisanale à Fès · Paiement à la livraison · Livraison partout au Maroc</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="wa-link" style="border-color:var(--line)">← Boutique</a>
+    <a class="logo" href="index.html" aria-label="AssalatFes — accueil">
+      <b>AssalatFes</b><small>أصالة فاس</small>
+    </a>
+    <div class="header-actions"><a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="crumbs" id="crumbs"></div>
+  <div id="view"></div>
+  <section class="more" id="more"></section>
+</main>
+
+<!-- ===== Formulaire de commande ===== -->
+<dialog id="orderDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h3 id="dlgTitle">Passer la commande</h3>
+    <button class="dlg-x" type="button" id="dlgClose" aria-label="Fermer">×</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<footer class="footer">
+  <div class="container copy" style="border:0;margin:0;padding-top:0">© <span data-year></span> AssalatFes — Tous droits réservés</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="product.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssalatFes — Tenues traditionnelles marocaines pour homme</title>
+<meta name="description" content="AssalatFes : jabador, caftan, djellaba et gandoura pour homme, confectionnés à Fès avec des tissus et des finitions de qualité.">
+<meta name="theme-color" content="#12392f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce">Confection artisanale à Fès · Paiement à la livraison · Livraison partout au Maroc</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <button class="burger" aria-label="Menu">☰</button>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#catalogue" data-go="all">Boutique</a>
+      <a href="#catalogue" data-go="jabador">Jabador</a>
+      <a href="#catalogue" data-go="caftan">Caftan</a>
+      <a href="#catalogue" data-go="djellaba">Djellaba</a>
+      <a href="#histoire">Notre histoire</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="AssalatFes — accueil">
+      <b>AssalatFes</b><small>أصالة فاس</small>
+    </a>
+    <div class="header-actions">
+      <a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <!-- Mettez votre film d'ambiance dans assets/hero.mp4 -->
+    <video id="heroVideo" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hero-inner">
+      <div class="eyebrow">Collection Homme</div>
+      <h1>L'élégance marocaine, cousue à Fès</h1>
+      <p>Jabador, caftan, djellaba et gandoura : des tenues traditionnelles pour votre mariage, votre henné, l'Aïd ou chaque vendredi.</p>
+      <a class="btn" href="#catalogue">Découvrir la collection</a>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="container trust-row">
+      <div><span>✦</span>Confection à Fès</div>
+      <div><span>✦</span>Tissus de qualité</div>
+      <div><span>✦</span>Paiement à la livraison</div>
+      <div><span>✦</span>Confirmation par téléphone</div>
+    </div>
+  </div>
+
+  <section class="section" id="catalogue">
+    <div class="container">
+      <div class="section-title">
+        <h2>La collection homme</h2>
+        <div class="ornament">✦</div>
+        <p>Des tenues en deux ou trois pièces, parfaites pour un mariage, une khotba ou un hlel.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section story" id="histoire">
+    <div class="container story-row">
+      <div>
+        <div class="eyebrow">Notre histoire</div>
+        <h2>Le savoir-faire de Fès, pour l'homme d'aujourd'hui</h2>
+        <p>Fès est depuis des siècles la ville de la passementerie, de la broderie et de la couture fine. AssalatFes — « l'authenticité de Fès » — rassemble des artisans qui perpétuent ces gestes : col mao monté à la main, sfifa et aakads posés un à un.</p>
+        <p>Chaque tenue est pensée pour durer et pour être transmise, avec des coupes modernes qui respectent la tradition.</p>
+        <a class="btn ghost" href="#catalogue">Voir les modèles</a>
+      </div>
+      <div class="story-art"><div style="text-align:center"><span>أصالة فاس</span><small>Fès · Maroc</small></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div>
+      <h4>AssalatFes</h4>
+      <p>Boutique en ligne de tenues traditionnelles marocaines pour homme, confectionnées avec passion à Fès.</p>
+    </div>
+    <div>
+      <h4>Collection</h4>
+      <ul>
+        <li><a href="#catalogue" data-go="jabador">Jabador</a></li>
+        <li><a href="#catalogue" data-go="caftan">Caftan</a></li>
+        <li><a href="#catalogue" data-go="djellaba">Djellaba</a></li>
+        <li><a href="#catalogue" data-go="gandoura">Gandoura</a></li>
+        <li><a href="#catalogue" data-go="accessoires">Accessoires</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Besoin d'aide ?</h4>
+      <ul>
+        <li><a data-wa target="_blank" rel="noopener">WhatsApp</a></li>
+        <li>Tous les jours, 9h – 18h</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container copy">© <span data-year></span> AssalatFes — Tous droits réservés</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
