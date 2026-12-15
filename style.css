@@ -1,21 +1,23 @@
 /* ============ AssalatFes — feuille de style ============ */
+
 :root{
-  --ink:#16201c;
-  --green:#12392f;
-  --green-2:#1d5444;
-  --gold:#b8955a;
-  --gold-2:#d9c08e;
-  --ivory:#faf6ee;
-  --sand:#efe7d6;
-  --line:#e3d9c4;
-  --muted:#6f6b60;
+  --ink:#1B3A4B;
+  --green:#1B3A4B;
+  --green-2:#166883;
+  --gold:#C6A446;
+  --gold-2:#D9C58A;
+  --ivory:#F8F5F0;
+  --sand:#EAE5DC;
+  --line:#DED6C8;
+  --muted:#6F777A;
   --danger:#b3261e;
   --ok:#1e7a4d;
   --radius:4px;
-  --shadow:0 18px 40px -22px rgba(18,57,47,.45);
+  --shadow:0 18px 40px -22px rgba(27,58,75,.35);
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Jost',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased}
