@@ -44,30 +44,33 @@ const PRODUCTS = [
       ["Confection", "Atelier de Fès"]
     ]
   },
-  {
-    id: "caftan-vert-or",
-    name: "Caftan Vert & Or",
+   {
+    id: "caftan-flanelle",
+    name: "Caftan Flanelle à Manches",
     cat: "caftan",
-    pieces: "3 pièces",
-    price: 1390,
-    badge: "Film",
-    tone: ["#1d5444", "#d9c08e"],
-    cardMedia: { type: "video", src: "assets/caftan-vert-or.mp4" },
+    pieces: "Caftan",
+    price: 350,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/caftan-flanelle-1.jpg" },
     gallery: [
-      { type: "video", src: "assets/caftan-vert-or.mp4" },
-      { type: "image", src: "assets/caftan-vert-or-1.jpg" },
-      { type: "image", src: "assets/caftan-vert-or-2.jpg" },
-      { type: "image", src: "assets/caftan-vert-or-detail.jpg" }
+      { type: "image", src: "ca1.jpg" },
+       { type: "image", src: "ca2.jpg" },
+        { type: "image", src: "ca3.jpg" },
+        { type: "image", src: "ca4.jpg" },
+        { type: "image", src: "ca5.jpg" },
+        { type: "image", src: "ca6.jpg" }
+
     ],
-    sizes: SIZES_STD,
-    soldOut: ["S"],
-    lead: "Le vert du henné rehaussé de broderies dorées. Une pièce de cérémonie qui se remarque sans rien forcer.",
+    sizes: ["170 à 187 cm"],
+    soldOut: [],
+    lead: "Un caftan en flanelle entièrement travaillé à la main. Il est encore plus beau en vrai qu'en photo.",
     details: [
-      ["Composition", "Caftan + pantalon + cape"],
-      ["Tissu", "Gabardine premium"],
-      ["Broderie", "Fil doré, passementerie à la main"],
-      ["Couleur", "Vert profond et or"],
-      ["Occasion", "Henné, fiançailles, mariage"]
+      ["Composition", "Caftan seul"],
+      ["Tissu", "Flanelle"],
+      ["Finitions", "Entièrement faites main, avec mrema"],
+      ["Taille", "De 170 à 187 cm"],
+      ["Non inclus", "Babouches"]
     ]
   },
   {
