@@ -52,17 +52,17 @@ const PRODUCTS = [
     price: 350,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "ca1.jpg" },
+    cardMedia: { type: "image", src: "ca1.jpeg" },
     gallery: [
-      { type: "image", src: "ca1.jpg" },
-       { type: "image", src: "ca2.jpg" },
-        { type: "image", src: "ca3.jpg" },
-        { type: "image", src: "ca4.jpg" },
-        { type: "image", src: "ca5.jpg" },
-        { type: "image", src: "ca6.jpg" },
-       { type: "image", src: "ca7.jpg" },
-       { type: "image", src: "ca8.jpg" },
-       { type: "image", src: "ca9.jpg" }
+      { type: "image", src: "ca1.jpeg" },
+       { type: "image", src: "ca2.jpeg" },
+        { type: "image", src: "ca3.jpeg" },
+        { type: "image", src: "ca4.jpeg" },
+        { type: "image", src: "ca5.jpeg" },
+        { type: "image", src: "ca6.jpeg" },
+       { type: "image", src: "ca7.jpeg" },
+       { type: "image", src: "ca8.jpeg" },
+       { type: "image", src: "ca9.jpeg" }
 
     ],
     sizes: ["170 à 187 cm"],
