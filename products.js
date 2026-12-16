@@ -52,7 +52,7 @@ const PRODUCTS = [
     price: 350,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/caftan-flanelle-1.jpg" },
+    cardMedia: { type: "image", src: "ca1.jpg" },
     gallery: [
       { type: "image", src: "ca1.jpg" },
        { type: "image", src: "ca2.jpg" },
