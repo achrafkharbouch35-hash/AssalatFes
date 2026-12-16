@@ -120,53 +120,92 @@ const PRODUCTS = [
       ["Entretien", "Nettoyage à sec conseillé"]
     ]
   },
-  {
-    id: "selham-burnous",
-    name: "Selham (Burnous)",
+ {
+    id: "selham-cachemire",
+    name: "Selham Cachemire",
     cat: "accessoires",
     pieces: "Cape",
-    price: 450,
-    badge: "Film",
-    tone: ["#f3ecdd", "#12392f"],
-    cardMedia: { type: "video", src: "assets/selham.mp4" },
+    price: 280,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/selham-cachemire-1.jpg" },
     gallery: [
-      { type: "video", src: "assets/selham.mp4" },
-      { type: "image", src: "assets/selham-1.jpg" },
-      { type: "image", src: "assets/selham-2.jpg" }
+      { type: "image", src: "sel1.jpg" },
+       { type: "image", src: "sel2.jpg" },
+       { type: "image", src: "sel3.jpg" },
+       { type: "image", src: "sel4.jpg" },
+       { type: "image", src: "sel5.jpg" },
+       { type: "image", src: "sel6.jpg" },
+
     ],
     sizes: ["Taille unique"],
     soldOut: [],
-    lead: "Posé sur les épaules du marié, le selham complète le jabador avec élégance.",
+    lead: "Un superbe selham en tissu cachemire, travaillé à la main. La couleur est encore plus belle en vrai qu'en photo.",
     details: [
-      ["Composition", "Cape à capuche"],
-      ["Tissu", "Laine légère"],
-      ["Couleur", "Blanc"],
+      ["Composition", "Selham"],
+      ["Tissu", "Cachemire"],
+      ["Confection", "Fait main"],
       ["Taille", "Taille unique"]
     ]
   },
   {
-    id: "djellaba-bleu-nuit",
-    name: "Djellaba Bleu Nuit",
+    id: "ensemble-djellaba-carreaux",
+    name: "Ensemble Djellaba & Jabador à Carreaux",
     cat: "djellaba",
-    pieces: "Djellaba",
-    price: 950,
-    badge: "",
-    tone: ["#1b2748", "#d9c08e"],
-    cardMedia: { type: "image", src: "assets/djellaba-bleu-1.jpg" },
+    pieces: "3 pièces",
+    price: 480,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "jal1.jpg" },
     gallery: [
-      { type: "image", src: "assets/djellaba-bleu-1.jpg" },
-      { type: "image", src: "assets/djellaba-bleu-2.jpg" },
-      { type: "image", src: "assets/djellaba-bleu-3.jpg" },
-      { type: "image", src: "assets/djellaba-bleu-detail.jpg" }
+      { type: "image", src: "jal1.jpg" },
+      { type: "image", src: "jal2.jpg" },
+       { type: "image", src: "jal3.jpg" },
+       { type: "image", src: "jal4.jpg" },
+       { type: "image", src: "jal5.jpg" },
+       { type: "image", src: "jal6.jpg" },
+       { type: "video", src: "jal.mp4" }
     ],
-    sizes: SIZES_STD,
+    sizes: ["165 à 187 cm"],
     soldOut: [],
-    lead: "La djellaba à capuche, coupe droite, pour la prière du vendredi comme pour les fêtes.",
+    lead: "Une djellaba chaude et douce avec son jabador 2 pièces, aux couleurs harmonieuses et aux finitions faites main.",
     details: [
-      ["Composition", "Djellaba à capuche"],
-      ["Tissu", "Laine fine"],
-      ["Couleur", "Bleu nuit"],
-      ["Finition", "Boutons et passementerie assortis"]
+      ["Composition", "Djellaba + jabador 2 pièces"],
+      ["Tissu", "Tissu à carreaux, chaud et doux"],
+      ["Finitions", "Faites main, travail mrema et berchman"],
+      ["Taille", "De 165 à 187 cm"],
+      ["Non inclus", "Babouches"]
+    ]
+  },
+    {
+    id: "djellaba-mlifa-atlanta",
+    name: "Djellaba Mlifa Atlanta",
+    cat: "djellaba",
+    pieces: "2 pièces",
+    price: 640,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/djellaba-mlifa-1.jpg" },
+    gallery: [
+      { type: "image", src: "jel1.jpg" },
+       { type: "image", src: "jel2.jpg" },
+        { type: "image", src: "jel3.jpg" },
+        { type: "image", src: "jel4.jpg" },
+        { type: "image", src: "jel5.jpg" },
+        { type: "image", src: "jel6.jpg" },
+        { type: "image", src: "jel7.jpg" },
+        { type: "image", src: "jel8.jpg" },
+       { type: "video", src: "jal.mp4" }
+    ],
+    sizes: ["165 à 187 cm"],
+    soldOut: [],
+    lead: "Une djellaba 2 pièces en mlifa Atlanta de première qualité, avec une sfifa cousue à la main.",
+    details: [
+      ["Composition", "Djellaba 2 pièces"],
+      ["Tissu", "Mlifa Atlanta, première qualité"],
+      ["Finitions", "Sfifa faite à la main, pas à la machine"],
+      ["Taille", "De 165 à 187 cm"],
+      ["Non inclus", "Babouches"]
     ]
   },
   {
