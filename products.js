@@ -135,7 +135,7 @@ const PRODUCTS = [
        { type: "image", src: "sel3.jpg" },
        { type: "image", src: "sel4.jpg" },
        { type: "image", src: "sel5.jpg" },
-       { type: "image", src: "sel6.jpg" },
+       { type: "image", src: "sel6.jpg" }
 
     ],
     sizes: ["Taille unique"],
@@ -146,6 +146,61 @@ const PRODUCTS = [
       ["Tissu", "Cachemire"],
       ["Confection", "Fait main"],
       ["Taille", "Taille unique"]
+    ]
+  },
+     {
+    id: "ensemble-wazzania",
+    name: "Ensemble Djellaba El Hebba El Wazzania",
+    cat: "djellaba",
+    pieces: "Ensemble",
+    price: 530,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/ensemble-wazzania-1.jpg" },
+    gallery: [
+      { type: "image", src: "assets/ensemble-wazzania-1.jpg" },
+      { type: "image", src: "assets/ensemble-wazzania-2.jpg" }
+    ],
+    sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
+    soldOut: [],
+    lead: "Une djellaba élégante et de belle tenue en hebba wazzania, avec au choix un jabador 2 pièces ou une farajiya longue.",
+    details: [
+      ["Composition", "Djellaba + jabador 2 pièces ou farajiya longue, au choix"],
+      ["Tissu", "Hebba wazzania"],
+      ["Finitions", "Travail tersane, faites main avec mrema"],
+      ["Taille", "De 165 à 187 cm"],
+      ["Djellaba seule", "380 DH"],
+      ["Non inclus", "Babouches"]
+    ]
+  },
+     {
+    id: "ensemble-flanelle",
+    name: "Ensemble Djellaba Flanelle",
+    cat: "djellaba",
+    pieces: "Ensemble",
+    price: 480,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/ensemble-flanelle-1.jpg" },
+    gallery: [
+      { type: "image", src: "jall1.jpg" },
+       { type: "image", src: "jall2.jpg" },
+        { type: "image", src: "jall3.jpg" },
+        { type: "image", src: "jall4.jpg" },
+        { type: "image", src: "jall5.jpg" },
+        { type: "image", src: "jall6.jpg" },
+        { type: "image", src: "jall7.jpg" }
+    ],
+    sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
+    soldOut: [],
+    lead: "Une djellaba en flanelle aux finitions faites main, avec au choix un jabador 2 pièces ou une farajiya longue.",
+    details: [
+      ["Composition", "Djellaba + jabador 2 pièces ou farajiya longue, au choix"],
+      ["Tissu", "Flanelle"],
+      ["Finitions", "Faites main avec mrema"],
+      ["Taille", "De 165 à 187 cm"],
+      ["Djellaba seule", "350 DH"],
+      ["Non inclus", "Babouches"]
     ]
   },
   {
@@ -173,6 +228,36 @@ const PRODUCTS = [
       ["Composition", "Djellaba + jabador 2 pièces"],
       ["Tissu", "Tissu à carreaux, chaud et doux"],
       ["Finitions", "Faites main, travail mrema et berchman"],
+      ["Taille", "De 165 à 187 cm"],
+      ["Non inclus", "Babouches"]
+    ]
+  },
+    {
+    id: "ensemble-mlifa-atlanta",
+    name: "Ensemble Djellaba Mlifa Atlanta",
+    cat: "djellaba",
+    pieces: "Ensemble",
+    price: 540,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/ensemble-mlifa-1.jpg" },
+    gallery: [
+      { type: "image", src: "jell.jpg" },
+      { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" },
+       { type: "image", src: "jell.jpg" }
+    ],
+    sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
+    soldOut: [],
+    lead: "La djellaba en mlifa Atlanta avec, au choix, un jabador 2 pièces ou une farajiya longue.",
+    details: [
+      ["Composition", "Djellaba + jabador 2 pièces ou farajiya longue, au choix"],
+      ["Tissu", "Mlifa Atlanta, première qualité"],
+      ["Finitions", "Sfifa faite à la main, pas à la machine"],
       ["Taille", "De 165 à 187 cm"],
       ["Non inclus", "Babouches"]
     ]
