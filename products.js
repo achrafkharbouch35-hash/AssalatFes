@@ -195,8 +195,9 @@ const PRODUCTS = [
     tone: ["#efe7d6", "#b8955a"],
     cardMedia: { type: "image", src: "assets/ensemble-wazzania-1.jpg" },
     gallery: [
-      { type: "image", src: "assets/ensemble-wazzania-1.jpg" },
-      { type: "image", src: "assets/ensemble-wazzania-2.jpg" }
+      { type: "image", src: "jol1.jpg" },
+     { type: "image", src: "jol2.jpg" },
+       { type: "image", src: "jol3.jpg" }
     ],
     sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
     soldOut: [],
