@@ -59,7 +59,10 @@ const PRODUCTS = [
         { type: "image", src: "ca3.jpg" },
         { type: "image", src: "ca4.jpg" },
         { type: "image", src: "ca5.jpg" },
-        { type: "image", src: "ca6.jpg" }
+        { type: "image", src: "ca6.jpg" },
+       { type: "image", src: "ca7.jpg" },
+       { type: "image", src: "ca8.jpg" },
+       { type: "image", src: "ca6.jpg" }
 
     ],
     sizes: ["170 à 187 cm"],
