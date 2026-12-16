@@ -101,6 +101,7 @@ const PRODUCTS = [
     details: [
       ["Composition", "Caftan seul"],
       ["Tissu", "Flanelle"],
+      ["10", "12", "14", "16" , "230DH"]
       ["Fermeture", "Fermeture éclair"],
       ["Broderie", "Sur la poitrine"],
       ["Non inclus", "Babouches"]
