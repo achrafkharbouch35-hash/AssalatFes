@@ -76,6 +76,36 @@ const PRODUCTS = [
       ["Non inclus", "Babouches"]
     ]
   },
+   {
+    id: "caftan-flanelle-enfant-4-8",
+    name: "Caftan Flanelle Enfant (4 à 8)",
+    cat: "caftan",
+    pieces: "Caftan",
+    price: 200,
+    badge: "Nouveau",
+    tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "assets/caftan-enfant-1.jpg" },
+    gallery: [
+      { type: "image", src: "caa1.jpg" },
+      { type: "image", src: "caa2.jpg" },
+       { type: "image", src: "caa3.jpg" },
+       { type: "image", src: "caa4.jpg" },
+       { type: "image", src: "caa5.jpg" },
+       { type: "image", src: "caa6.jpg" },
+       { type: "image", src: "caa7.jpg" },
+       { type: "image", src: "caa8.jpg" },
+    ],
+    sizes: ["4", "6", "8"],
+    soldOut: [],
+    lead: "Un caftan enfant en flanelle, avec fermeture éclair et broderie sur la poitrine.",
+    details: [
+      ["Composition", "Caftan seul"],
+      ["Tissu", "Flanelle"],
+      ["Fermeture", "Fermeture éclair"],
+      ["Broderie", "Sur la poitrine"],
+      ["Non inclus", "Babouches"]
+    ]
+  },
   {
     id: "jabador-royal",
     name: "Jabador Royal",
@@ -222,9 +252,6 @@ const PRODUCTS = [
       { type: "image", src: "jal1.jpg" },
       { type: "image", src: "jal2.jpg" },
        { type: "image", src: "jal3.jpg" },
-       { type: "image", src: "jal4.jpg" },
-       { type: "image", src: "jal5.jpg" },
-       { type: "image", src: "jal6.jpg" },
        { type: "video", src: "jal.mp4" }
     ],
     sizes: ["165 à 187 cm"],
