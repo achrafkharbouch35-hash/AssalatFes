@@ -193,11 +193,12 @@ const PRODUCTS = [
     price: 530,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/ensemble-wazzania-1.jpg" },
+    cardMedia: { type: "image", src: "jol1.jpeg" },
     gallery: [
-      { type: "image", src: "jol1.jpg" },
-     { type: "image", src: "jol2.jpg" },
-       { type: "image", src: "jol3.jpg" }
+      { type: "image", src: "jol1.jpeg" },
+     { type: "image", src: "jol2.jpeg" },
+       { type: "image", src: "jol3.jpeg" },
+       { type: "image", src: "jol3.jpeg" }
     ],
     sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
     soldOut: [],
