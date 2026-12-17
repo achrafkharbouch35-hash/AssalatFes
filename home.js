@@ -67,7 +67,7 @@ document.querySelectorAll(".cat-grid, .grid[data-best]").forEach(track => {
 (function () {
   const title = document.getElementById("catTitle");
   if (!title) return;
-  const images = { jabador: "jaadou.jpeg", caftan: "ca1.jpeg", djellaba: "jell1.jpeg", gandoura: "andoua.jpeg", accessoires: "sel1.jpeg" };
+  const images = { jabador: "jaadou.jpeg", caftan: "ca1.jpeg", djellaba: "jell1.jpeg", gandoura: "andoua.jpeg", accessoires: "sel1.jpg" };
   const img = images[new URLSearchParams(location.search).get("cat")];
   if (!img) return; // "Tout" : pas d'image
   const hero = document.createElement("section");
