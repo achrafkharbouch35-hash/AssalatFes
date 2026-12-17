@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection — AssalatFes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<div class="announce">Confection artisanale à Fès · Paiement à la livraison · Livraison partout au Maroc</div>
+<header class="site-header"><div class="container header-row">
+<button class="burger" aria-label="Menu">☰</button>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="category.html?cat=jabador">Jabador</a><a href="category.html?cat=caftan">Caftan</a><a href="category.html?cat=djellaba">Djellaba</a><a href="category.html?cat=gandoura">Gandoura</a><a href="category.html?cat=accessoires">Accessoires</a></nav>
+<a class="logo" href="index.html"><b>AssalatFes</b><small>أصالة فاس</small></a>
+<div class="header-actions"><a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a>
+<button class="cart-trigger" type="button" onclick="Cart.open()" aria-label="Ouvrir le panier">♧ <span>Panier</span> <span class="cart-count" id="cartCount">0</span></button></div>
+</div></header>
+<main><section class="section"><div class="container"><div class="section-title"><h2 id="catTitle"></h2><div class="ornament">✦</div></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></div></section></main>
+<footer class="footer"><div class="container copy">© <span data-year></span> AssalatFes · <a data-wa target="_blank" rel="noopener">WhatsApp</a></div></footer>
+<dialog id="cartDlg"><div class="dlg-head"><h3>Votre panier</h3><button class="dlg-x" type="button" onclick="Cart.close()">×</button></div><div class="dlg-body" id="cartBody"></div></dialog>
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="cart.js"></script>
+<script src="extras.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
