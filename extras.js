@@ -14,6 +14,18 @@
     "djellaba-mlifa-atlanta": c("jel", ".jpeg", [[1,"Lilas","#bfa6b4"],[2,"Bleu marine","#232a47"],[3,"Moutarde","#c09a48"],[4,"Beige","#cdc4ae"],[5,"Bordeaux","#5e1a31"],[6,"Bleu pétrole","#2b5578"],[7,"Vert d’eau","#7faaa4"],[8,"Bleu nuit","#20263b"]])
   };
 
+  // Djellaba cachemire d'hiver
+  COLORS["djellaba-cachemire-hiver"] = [["Beige","kc1.jpg","#c2b29d"],["Taupe","kc2.jpg","#a58c86"],["Camel","kc3.jpg","#b08a55"],["Marron grisé","kc4.jpg","#5a4a4a"],["Gris clair","kc5.jpg","#a9abab"],["Noir","kc6.jpg","#15161a"],["Vert","kc7.jpg","#5d7a6b"],["Gris foncé","kc8.jpg","#55565c"],["Bordeaux","kc9.jpg","#6e1630"],["Vert olive","kc10.jpg","#54462c"],["Noir uni","kc11.jpg","#1d1a1a"],["Marron","kc12.jpg","#46281a"]];
+  PRODUCTS.unshift({
+    id: "djellaba-cachemire-hiver", name: "Djellaba Cachemire d’hiver", cat: "djellaba",
+    pieces: "Djellaba", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "kc1.jpg" },
+    gallery: COLORS["djellaba-cachemire-hiver"].map(x => ({ type: "image", src: x[1] })),
+    sizes: ["Taille standard"], soldOut: [],
+    lead: "Une djellaba chaude en cachemire, idéale pour l’hiver.",
+    details: [["Composition", "Djellaba seule"], ["Tissu", "Cachemire"], ["Saison", "Hiver"]]
+  });
+
   // Réparations du catalogue : ligne mal écrite et photos en double
   PRODUCTS.forEach(p => {
     p.details = p.details.filter(Array.isArray);
