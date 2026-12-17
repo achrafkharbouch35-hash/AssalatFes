@@ -123,18 +123,6 @@
     details: [["Composition", "Jabador"], ["Usage", "Sous la djellaba"]]
   });
 
-  // Babouche (balgha) en cuir
-  COLORS["balgha-cuir"] = [["Rouge","bz4.jpg","#c4323a"],["Noir","bz5.jpg","#1b1d20"],["Vert","bz6.jpg","#4c6152"],["Marron","bz7.jpg","#38241f"],["Jaune","bz8.jpg","#e6d437"],["Gris","bz9.jpg","#7f8b98"],["Beige","bz10.jpg","#ddc795"],["Blanc","bz11.jpg","#f1f1f1"]];
-  PRODUCTS.unshift({
-    id: "balgha-cuir", name: "Balgha en Cuir", cat: "accessoires",
-    pieces: "Babouche", price: 130, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "bz1.jpg" },
-    gallery: [1,2,3,4,5,6,7,8,9,10,11].map(n => ({ type: "image", src: "bz" + n + ".jpg" })),
-    sizes: ["Pointure en remarque"], soldOut: [],
-    lead: "Une balgha en cuir, simple et élégante. Indiquez votre pointure dans la remarque de commande.",
-    details: [["Matière", "Cuir"], ["Pointure", "À préciser à la commande"]]
-  });
-
   // Réparations du catalogue : ligne mal écrite et photos en double
   PRODUCTS.forEach(p => {
     p.details = p.details.filter(Array.isArray);
