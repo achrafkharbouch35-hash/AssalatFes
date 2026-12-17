@@ -67,7 +67,7 @@
   PRODUCTS.unshift({
     id: "jabador-sous-djellaba", name: "Jabador sous Djellaba", cat: "jabador",
     pieces: "Jabador", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "jb1.jpg" },
+    cardMedia: { type: "image", src: "jb1.jpeg" },
     gallery: COLORS["jabador-sous-djellaba"].map(x => ({ type: "image", src: x[1] })),
     sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
     lead: "Un jabador léger et confortable, à porter sous la djellaba.",
