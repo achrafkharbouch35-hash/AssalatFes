@@ -21,3 +21,6 @@ a.card-add{display:block;text-align:center}
 @media (max-width: 760px) {
   .cat-grid > .category-card { flex-basis: 230px; height: 310px; }
 }
+/* Moins d'espace entre catégories et meilleures ventes */
+#categories { padding-bottom: 1rem; }
+#catalogue { padding-top: 1rem; }
