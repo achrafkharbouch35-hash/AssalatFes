@@ -15,3 +15,9 @@ a.card-add{display:block;text-align:center}
 .cat-grid::-webkit-scrollbar,.grid[data-best]::-webkit-scrollbar{display:none}
 .cat-grid>*,.grid[data-best]>*{flex:0 0 240px}
 @media(max-width:760px){.cat-grid>*,.grid[data-best]>*{flex-basis:170px}}
+/* Catégories plus grandes */
+.cat-grid > .category-card { flex: 0 0 310px; height: 420px; }
+
+@media (max-width: 760px) {
+  .cat-grid > .category-card { flex-basis: 230px; height: 310px; }
+}
