@@ -84,16 +84,16 @@ const PRODUCTS = [
     price: 200,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/caftan-enfant-1.jpg" },
+    cardMedia: { type: "image", src: "caa1.jpeg" },
     gallery: [
-      { type: "image", src: "caa1.jpg" },
-      { type: "image", src: "caa2.jpg" },
-       { type: "image", src: "caa3.jpg" },
-       { type: "image", src: "caa4.jpg" },
-       { type: "image", src: "caa5.jpg" },
-       { type: "image", src: "caa6.jpg" },
-       { type: "image", src: "caa7.jpg" },
-       { type: "image", src: "caa8.jpg" },
+      { type: "image", src: "caa1.jpeg" },
+      { type: "image", src: "caa2.jpeg" },
+       { type: "image", src: "caa3.jpeg" },
+       { type: "image", src: "caa4.jpeg" },
+       { type: "image", src: "caa5.jpeg" },
+       { type: "image", src: "caa6.jpeg" },
+       { type: "image", src: "caa7.jpeg" },
+       { type: "image", src: "caa8.jpeg" },
     ],
     sizes: ["4", "6", "8"],
     soldOut: [],
@@ -172,8 +172,8 @@ const PRODUCTS = [
        { type: "image", src: "sel3.jpeg" },
        { type: "image", src: "sel4.jpeg" },
        { type: "image", src: "sel5.jpeg" },
-        { type: "image", src: "sel6.jpeg" },
-       { type: "image", src: "sel7.jpeg" }
+        { type: "image", src: "sel6.jpeg" }
+       
 
     ],
     sizes: ["Taille unique"],
