@@ -250,11 +250,11 @@ const PRODUCTS = [
     price: 480,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "jal1.jpg" },
+    cardMedia: { type: "image", src: "jal1.jpeg" },
     gallery: [
-      { type: "image", src: "jal1.jpg" },
-      { type: "image", src: "jal2.jpg" },
-       { type: "image", src: "jal3.jpg" },
+      { type: "image", src: "jal1.jpeg" },
+      { type: "image", src: "jal2.jpeg" },
+       { type: "image", src: "jal3.jpeg" },
        { type: "video", src: "jal.mp4" }
     ],
     sizes: ["165 à 187 cm"],
