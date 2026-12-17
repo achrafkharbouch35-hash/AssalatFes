@@ -26,6 +26,66 @@
     details: [["Composition", "Djellaba seule"], ["Tissu", "Cachemire"], ["Saison", "Hiver"]]
   });
 
+  // Djellaba tissu Habba à rayures
+  COLORS["djellaba-habba-rayee"] = [["Rayures noires","hb1.jpg","#1c1c1e"],["Rayures blanches","hb2.jpg","#e9e9e6"]];
+  PRODUCTS.unshift({
+    id: "djellaba-habba-rayee", name: "Djellaba Habba à Rayures", cat: "djellaba",
+    pieces: "Djellaba", price: 320, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "hb1.jpg" },
+    gallery: [1, 3, 2, 4].map(n => ({ type: "image", src: "hb" + n + ".jpg" })),
+    sizes: ["Taille standard"], soldOut: [],
+    lead: "Une djellaba en tissu Habba à rayures, chaude et élégante.",
+    details: [["Composition", "Djellaba seule"], ["Tissu", "Habba"], ["Motif", "Rayures"]]
+  });
+
+  // Djellaba Habba laine premium
+  COLORS["djellaba-habba-laine"] = [["Marron","sf1.jpg","#3d2822"],["Gris clair et noir","sf2.jpg","#b9c0c0"],["Noir chiné","sf3.jpg","#333336"],["Doré","sf4.jpg","#c6a86b"],["Bleu marine","sf5.jpg","#24214a"]];
+  PRODUCTS.unshift({
+    id: "djellaba-habba-laine", name: "Djellaba Habba Laine Premium", cat: "djellaba",
+    pieces: "Djellaba", price: 450, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "sf1.jpg" },
+    gallery: COLORS["djellaba-habba-laine"].map(x => ({ type: "image", src: x[1] })),
+    sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
+    lead: "Une djellaba en habba de laine, de qualité supérieure. Indiquez votre taille complète en remarque.",
+    details: [["Composition", "Djellaba seule"], ["Tissu", "Habba de laine"], ["Qualité", "Premium"]]
+  });
+
+  // Djellaba Mlifa Tweed
+  COLORS["djellaba-mlifa-tweed"] = [["Bleu canard","tw1.jpg","#64848b"],["Beige","tw2.jpg","#d3cabc"],["Noir","tw3.jpg","#141416"],["Vert olive","tw4.jpg","#8a7d55"],["Bleu jean","tw5.jpg","#56759c"],["Gris et marine","tw9.jpg","#8d8e93"]];
+  PRODUCTS.unshift({
+    id: "djellaba-mlifa-tweed", name: "Djellaba Mlifa Tweed Premium", cat: "djellaba",
+    pieces: "Djellaba", price: 370, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "tw1.jpg" },
+    gallery: [1, 2, 6, 3, 10, 4, 7, 5, 8, 9].map(n => ({ type: "image", src: "tw" + n + ".jpg" })),
+    sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
+    lead: "Une djellaba en mlifa tweed de qualité supérieure. Indiquez votre taille complète en remarque.",
+    details: [["Composition", "Djellaba seule"], ["Tissu", "Mlifa tweed"], ["Qualité", "Premium"]]
+  });
+
+  // Jabador à porter sous la djellaba
+  COLORS["jabador-sous-djellaba"] = [["Blanc","jb1.jpg","#f3f0e6"],["Noir","jb2.jpg","#17181d"]];
+  PRODUCTS.unshift({
+    id: "jabador-sous-djellaba", name: "Jabador sous Djellaba", cat: "jabador",
+    pieces: "Jabador", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "jb1.jpg" },
+    gallery: COLORS["jabador-sous-djellaba"].map(x => ({ type: "image", src: x[1] })),
+    sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
+    lead: "Un jabador léger et confortable, à porter sous la djellaba.",
+    details: [["Composition", "Jabador"], ["Usage", "Sous la djellaba"]]
+  });
+
+  // Babouche (balgha) en cuir
+  COLORS["balgha-cuir"] = [["Rouge","bz4.jpg","#c4323a"],["Noir","bz5.jpg","#1b1d20"],["Vert","bz6.jpg","#4c6152"],["Marron","bz7.jpg","#38241f"],["Jaune","bz8.jpg","#e6d437"],["Gris","bz9.jpg","#7f8b98"],["Beige","bz10.jpg","#ddc795"],["Blanc","bz11.jpg","#f1f1f1"]];
+  PRODUCTS.unshift({
+    id: "balgha-cuir", name: "Balgha en Cuir", cat: "accessoires",
+    pieces: "Babouche", price: 130, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "bz1.jpg" },
+    gallery: [1,2,3,4,5,6,7,8,9,10,11].map(n => ({ type: "image", src: "bz" + n + ".jpg" })),
+    sizes: ["Pointure en remarque"], soldOut: [],
+    lead: "Une balgha en cuir, simple et élégante. Indiquez votre pointure dans la remarque de commande.",
+    details: [["Matière", "Cuir"], ["Pointure", "À préciser à la commande"]]
+  });
+
   // Réparations du catalogue : ligne mal écrite et photos en double
   PRODUCTS.forEach(p => {
     p.details = p.details.filter(Array.isArray);
