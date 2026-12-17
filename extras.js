@@ -31,7 +31,7 @@
   PRODUCTS.unshift({
     id: "djellaba-habba-rayee", name: "Djellaba Habba à Rayures", cat: "djellaba",
     pieces: "Djellaba", price: 320, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "hb1.jpg" },
+    cardMedia: { type: "image", src: "hb3.jpg" },
     gallery: [1, 3, 2, 4].map(n => ({ type: "image", src: "hb" + n + ".jpg" })),
     sizes: ["Taille standard"], soldOut: [],
     lead: "Une djellaba en tissu Habba à rayures, chaude et élégante.",
@@ -43,7 +43,7 @@
   PRODUCTS.unshift({
     id: "djellaba-habba-laine", name: "Djellaba Habba Laine Premium", cat: "djellaba",
     pieces: "Djellaba", price: 450, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "sf1.jpg" },
+    cardMedia: { type: "image", src: "sf5.jpg" },
     gallery: COLORS["djellaba-habba-laine"].map(x => ({ type: "image", src: x[1] })),
     sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
     lead: "Une djellaba en habba de laine, de qualité supérieure. Indiquez votre taille complète en remarque.",
