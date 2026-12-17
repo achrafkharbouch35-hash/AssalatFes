@@ -62,3 +62,20 @@ document.querySelectorAll(".cat-grid, .grid[data-best]").forEach(track => {
     requestAnimationFrame(step);
   });
 });
+
+/* Hero de la page catégorie */
+(function () {
+  const title = document.getElementById("catTitle");
+  if (!title) return;
+  const images = { jabador: "jaadou.jpg", caftan: "9eane.jpg", djellaba: "jellaa.jpg", gandoura: "andoua.jpg", accessoires: "selham.jpg" };
+  const img = images[new URLSearchParams(location.search).get("cat")];
+  if (!img) return; // "Tout" : pas d'image
+  const hero = document.createElement("section");
+  hero.className = "cat-hero";
+  hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.55)), url("${img}")`;
+  const h1 = document.createElement("h1");
+  h1.textContent = title.textContent;
+  hero.appendChild(h1);
+  document.querySelector("main").prepend(hero);
+  title.parentElement.remove(); // évite le titre en double
+})();
