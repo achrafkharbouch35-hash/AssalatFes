@@ -25,7 +25,19 @@
     lead: "Une djellaba chaude en cachemire, idéale pour l’hiver.",
     details: [["Composition", "Djellaba seule"], ["Tissu", "Cachemire"], ["Saison", "Hiver"]]
   });
-
+  
+// Djellaba Swidi Chaara d'été  (à coller dans extras.js, avant le bloc "Réparations du catalogue")
+  COLORS["djellaba-swidi-chaara"] = [["Crème et bordeaux","sw1.jpg","#8a1f35"],["Crème et noir","sw2.jpg","#2a2a2d"],["Écru","sw3.jpg","#ece3c8"],["Blanc cassé et doré","sw4.jpg","#c9a45a"],["Blanc cassé, broderie dorée","sw5.jpg","#d8c08a"],["Vert sapin","sw6.jpg","#1f5a43"],["Bordeaux","sw7.jpg","#7e1f2f"],["Noir","sw8.jpg","#17171a"]];
+  PRODUCTS.unshift({
+    id: "djellaba-swidi-chaara", name: "Djellaba Swidi Chaara d’été", cat: "djellaba",
+    pieces: "Djellaba", price: 400, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "sw3.jpg" },
+    gallery: COLORS["djellaba-swidi-chaara"].map(x => ({ type: "image", src: x[1] })),
+    sizes: ["Taille en remarque"], soldOut: [],
+    lead: "Une djellaba légère en swidi chaara, idéale pour l’été. Indiquez votre taille complète en remarque.",
+    details: [["Composition", "Djellaba seule"], ["Tissu", "Swidi chaara"], ["Saison", "Été"]]
+  });
+  
   // Djellaba tissu Habba à rayures
   COLORS["djellaba-habba-rayee"] = [["Rayures noires","hb1.jpg","#1c1c1e"],["Rayures blanches","hb2.jpg","#e9e9e6"]];
   PRODUCTS.unshift({
