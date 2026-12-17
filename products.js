@@ -159,7 +159,7 @@ const PRODUCTS = [
   },
  {
     id: "selham-cachemire",
-    name: "Selham Cachemire",
+    name: "Selham Cachemire royal",
     cat: "accessoires",
     pieces: "Cape",
     price: 280,
