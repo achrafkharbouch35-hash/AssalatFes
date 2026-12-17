@@ -25,6 +25,43 @@
     lead: "Une djellaba chaude en cachemire, idéale pour l’hiver.",
     details: [["Composition", "Djellaba seule"], ["Tissu", "Cachemire"], ["Saison", "Hiver"]]
   });
+
+// ===== 3 nouveaux produits (à coller dans extras.js, avant le bloc "Réparations du catalogue") =====
+
+  // Balgha cuir pointue
+  COLORS["balgha-cuir-pointue"] = [["Rouge","bl1.jpg","#c4323a"],["Noir","bl2.jpg","#1b1d20"],["Vert","bl1.jpg","#4c6152"],["Marron","bl3.jpg","#38241f"],["Jaune","bl1.jpg","#e6d437"],["Gris","bl1.jpg","#7f8b98"],["Beige","bl1.jpg","#ddc795"],["Blanc","bl1.jpg","#f1f1f1"]];
+  PRODUCTS.unshift({
+    id: "balgha-cuir-pointue", name: "Balgha Cuir Pointue", cat: "accessoires",
+    pieces: "Babouche", price: 130, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "bl1.jpg" },
+    gallery: ["bl1.jpg", "bl2.jpg", "bl3.jpg"].map(s => ({ type: "image", src: s })),
+    sizes: ["Pointure en remarque"], soldOut: [],
+    lead: "Une balgha en cuir à bout pointu, avec sa broderie sur le dessus. Indiquez votre pointure dans la remarque de commande.",
+    details: [["Matière", "Cuir"], ["Forme", "Bout pointu"], ["Pointure", "À préciser à la commande"]]
+  });
+
+  // Farajiya sous djellaba
+  COLORS["farajiya-sous-djellaba"] = [["Blanc et doré","fa1.jpg","#c9a45a"],["Noir","fa2.jpg","#17171a"],["Crème et argenté","fa2.jpg","#e6dfc9"],["Lilas et argenté","fa2.jpg","#cfc6e0"]];
+  PRODUCTS.unshift({
+    id: "farajiya-sous-djellaba", name: "Farajiya sous Djellaba", cat: "jabador",
+    pieces: "Farajiya", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
+    cardMedia: { type: "image", src: "fa1.jpg" },
+    gallery: ["fa1.jpg", "fa2.jpg"].map(s => ({ type: "image", src: s })),
+    sizes: ["Taille en remarque"], soldOut: [],
+    lead: "Une farajiya à porter sous la djellaba, avec col et plastron brodés. Indiquez votre taille en remarque.",
+    details: [["Composition", "Farajiya seule"], ["Usage", "Sous la djellaba"], ["Finitions", "Col et plastron brodés"]]
+  });
+
+  // Qamis saoudien blanc (pas de couleurs : aucune entrée dans COLORS)
+  PRODUCTS.unshift({
+    id: "qamis-saoudien-blanc", name: "Qamis Saoudien Blanc", cat: "gandoura",
+    pieces: "Qamis", price: 250, badge: "Nouveau", tone: ["#f6f1e6", "#b8955a"],
+    cardMedia: { type: "image", src: "sa1.jpg" },
+    gallery: ["sa1.jpg", "sa2.jpg"].map(s => ({ type: "image", src: s })),
+    sizes: ["Taille en remarque"], soldOut: [],
+    lead: "Un qamis saoudien blanc à col mao, avec boutons dorés et poche poitrine. Indiquez votre taille en remarque.",
+    details: [["Composition", "Qamis seul"], ["Couleur", "Blanc"], ["Détails", "Boutons dorés, poche poitrine"]]
+  });
   
 // Djellaba Swidi Chaara d'été  (à coller dans extras.js, avant le bloc "Réparations du catalogue")
   COLORS["djellaba-swidi-chaara"] = [["Crème et bordeaux","sw1.jpg","#8a1f35"],["Crème et noir","sw2.jpg","#2a2a2d"],["Écru","sw3.jpg","#ece3c8"],["Blanc cassé et doré","sw4.jpg","#c9a45a"],["Blanc cassé, broderie dorée","sw5.jpg","#d8c08a"],["Vert sapin","sw6.jpg","#1f5a43"],["Bordeaux","sw7.jpg","#7e1f2f"],["Noir","sw8.jpg","#17171a"]];
