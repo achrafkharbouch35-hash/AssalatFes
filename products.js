@@ -172,7 +172,8 @@ const PRODUCTS = [
        { type: "image", src: "sel3.jpeg" },
        { type: "image", src: "sel4.jpeg" },
        { type: "image", src: "sel5.jpeg" },
-       { type: "image", src: "sel6.jpeg" }
+        { type: "image", src: "sel6.jpeg" },
+       { type: "image", src: "sel7.jpeg" }
 
     ],
     sizes: ["Taille unique"],
