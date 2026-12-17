@@ -31,7 +31,7 @@
   PRODUCTS.unshift({
     id: "djellaba-habba-rayee", name: "Djellaba Habba à Rayures", cat: "djellaba",
     pieces: "Djellaba", price: 320, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "hb3.jpg" },
+    cardMedia: { type: "image", src: "hb2.jpg" },
     gallery: [1, 3, 2, 4].map(n => ({ type: "image", src: "hb" + n + ".jpg" })),
     sizes: ["Taille standard"], soldOut: [],
     lead: "Une djellaba en tissu Habba à rayures, chaude et élégante.",
