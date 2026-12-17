@@ -18,32 +18,7 @@ const CATEGORIES = [
 const SIZES_STD = ["S", "M", "L", "XL", "XXL", "3XL"];
 
 const PRODUCTS = [
-  {
-    id: "jabador-mariage",
-    name: "Jabador Mariage",
-    cat: "jabador",
-    pieces: "2 pièces",
-    price: 690,
-    badge: "Nouveau",
-    tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/jabador-mariage-1.jpg" },
-    gallery: [
-      { type: "image", src: "assets/jabador-mariage-1.jpg" },
-      { type: "image", src: "assets/jabador-mariage-2.jpg" },
-      { type: "image", src: "assets/jabador-mariage-3.jpg" },
-      { type: "image", src: "assets/jabador-mariage-detail.jpg" }
-    ],
-    sizes: SIZES_STD,
-    soldOut: [],
-    lead: "La tenue du marié, sobre et raffinée : tunique à col mao et pantalon assortis, finitions cousues main.",
-    details: [
-      ["Composition", "Tunique + pantalon"],
-      ["Tissu", "Gabardine de qualité"],
-      ["Col", "Col mao, sfifa et aakads"],
-      ["Couleur", "Blanc cassé"],
-      ["Confection", "Atelier de Fès"]
-    ]
-  },
+
    {
     id: "caftan-flanelle",
     name: "Caftan Flanelle à Manches",
@@ -105,56 +80,6 @@ const PRODUCTS = [
       ["Fermeture", "Fermeture éclair"],
       ["Broderie", "Sur la poitrine"],
       ["Non inclus", "Babouches"]
-    ]
-  },
-  {
-    id: "jabador-royal",
-    name: "Jabador Royal",
-    cat: "jabador",
-    pieces: "3 pièces",
-    price: 1150,
-    badge: "Film",
-    tone: ["#e8dfcc", "#8a6d3b"],
-    cardMedia: { type: "video", src: "assets/jabador-royal.mp4" },
-    gallery: [
-      { type: "video", src: "assets/jabador-royal.mp4" },
-      { type: "image", src: "assets/jabador-royal-1.jpg" },
-      { type: "image", src: "assets/jabador-royal-2.jpg" },
-      { type: "image", src: "assets/jabador-royal-3.jpg" }
-    ],
-    sizes: SIZES_STD,
-    soldOut: [],
-    lead: "Tunique jusqu'aux genoux, pantalon et cape assortis : l'allure complète du marié marocain.",
-    details: [
-      ["Composition", "Tunique + pantalon + cape"],
-      ["Tissu", "Gabardine, cape en mousseline"],
-      ["Longueur tunique", "Jusqu'aux genoux"],
-      ["Couleur", "Ivoire et or"],
-      ["Confection", "Atelier de Fès"]
-    ]
-  },
-  {
-    id: "tunique-velours-vert",
-    name: "Tunique Velours Vert",
-    cat: "jabador",
-    pieces: "Tunique",
-    price: 590,
-    badge: "",
-    tone: ["#12392f", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/velours-vert-1.jpg" },
-    gallery: [
-      { type: "image", src: "assets/velours-vert-1.jpg" },
-      { type: "image", src: "assets/velours-vert-2.jpg" },
-      { type: "image", src: "assets/velours-vert-detail.jpg" }
-    ],
-    sizes: SIZES_STD,
-    soldOut: ["3XL"],
-    lead: "Un velours profond, idéal pour les cérémonies d'hiver. Se porte seule avec un jean ou un chino.",
-    details: [
-      ["Composition", "Tunique seule"],
-      ["Tissu", "Velours"],
-      ["Couleur", "Vert sapin"],
-      ["Entretien", "Nettoyage à sec conseillé"]
     ]
   },
  {
@@ -328,31 +253,6 @@ const PRODUCTS = [
       ["Finitions", "Sfifa faite à la main, pas à la machine"],
       ["Taille", "De 165 à 187 cm"],
       ["Non inclus", "Babouches"]
-    ]
-  },
-  {
-    id: "gandoura-blanche",
-    name: "Gandoura Blanche",
-    cat: "gandoura",
-    pieces: "Gandoura",
-    price: 480,
-    badge: "Promo",
-    oldPrice: 560,
-    tone: ["#f6f1e6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/gandoura-1.jpg" },
-    gallery: [
-      { type: "image", src: "assets/gandoura-1.jpg" },
-      { type: "image", src: "assets/gandoura-2.jpg" },
-      { type: "image", src: "assets/gandoura-detail.jpg" }
-    ],
-    sizes: SIZES_STD,
-    soldOut: [],
-    lead: "Légère et respirante, la gandoura blanche est la tenue du quotidien et des jours de fête.",
-    details: [
-      ["Composition", "Gandoura"],
-      ["Tissu", "Coton léger"],
-      ["Couleur", "Blanc"],
-      ["Entretien", "Lavage délicat à 30 °C"]
     ]
   },
 ];
