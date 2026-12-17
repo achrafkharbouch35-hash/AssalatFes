@@ -355,29 +355,4 @@ const PRODUCTS = [
       ["Entretien", "Lavage délicat à 30 °C"]
     ]
   },
-  {
-    id: "caftan-blanc-or",
-    name: "Caftan Blanc & Or",
-    cat: "caftan",
-    pieces: "3 pièces",
-    price: 1390,
-    badge: "Film",
-    tone: ["#f3ecdd", "#b8955a"],
-    cardMedia: { type: "video", src: "assets/caftan-blanc-or.mp4" },
-    gallery: [
-      { type: "video", src: "assets/caftan-blanc-or.mp4" },
-      { type: "image", src: "assets/caftan-blanc-or-1.jpg" },
-      { type: "image", src: "assets/caftan-blanc-or-2.jpg" },
-      { type: "image", src: "assets/caftan-blanc-or-detail.jpg" }
-    ],
-    sizes: SIZES_STD,
-    soldOut: [],
-    lead: "Le caftan des grands jours : blanc lumineux, broderies dorées sur le buste et les manches.",
-    details: [
-      ["Composition", "Caftan + pantalon + cape"],
-      ["Tissu", "Gabardine premium"],
-      ["Broderie", "Fil doré"],
-      ["Couleur", "Blanc et or"]
-    ]
-  }
 ];
