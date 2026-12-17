@@ -15,12 +15,16 @@ a.card-add{display:block;text-align:center}
 .cat-grid::-webkit-scrollbar,.grid[data-best]::-webkit-scrollbar{display:none}
 .cat-grid>*,.grid[data-best]>*{flex:0 0 240px}
 @media(max-width:760px){.cat-grid>*,.grid[data-best]>*{flex-basis:170px}}
-/* Catégories plus grandes */
-.cat-grid > .category-card { flex: 0 0 310px; height: 420px; }
 
-@media (max-width: 760px) {
-  .cat-grid > .category-card { flex-basis: 230px; height: 310px; }
-}
 /* Moins d'espace entre catégories et meilleures ventes */
-#categories { padding-bottom: 1rem; }
-#catalogue { padding-top: 1rem; }
+#categories{padding-bottom:1rem}
+#catalogue{padding-top:1.5rem}
+
+/* Catégories plus grandes */
+.cat-grid>.category-card{flex:0 0 310px;height:420px}
+@media(max-width:760px){.cat-grid>.category-card{flex-basis:230px;height:310px}}
+
+/* Hero des pages catégorie */
+.cat-hero{height:60vh;min-height:340px;display:grid;place-items:end center;padding:2rem 1rem;background-size:cover;background-position:center 20%}
+.cat-hero h1{color:#fff;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,4.8rem);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cat-hero+.section{padding-top:2rem}
