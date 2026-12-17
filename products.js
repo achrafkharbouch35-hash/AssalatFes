@@ -165,14 +165,14 @@ const PRODUCTS = [
     price: 280,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/selham-cachemire-1.jpg" },
+    cardMedia: { type: "image", src: "sel1.jpg" },
     gallery: [
       { type: "image", src: "sel1.jpg" },
        { type: "image", src: "sel2.jpg" },
-       { type: "image", src: "sel3.jpg" },
-       { type: "image", src: "sel4.jpg" },
-       { type: "image", src: "sel5.jpg" },
-       { type: "image", src: "sel6.jpg" }
+       { type: "image", src: "sel3.jpeg" },
+       { type: "image", src: "sel4.jpeg" },
+       { type: "image", src: "sel5.jpeg" },
+       { type: "image", src: "sel6.jpeg" }
 
     ],
     sizes: ["Taille unique"],
