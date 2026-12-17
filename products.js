@@ -220,15 +220,15 @@ const PRODUCTS = [
     price: 480,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "assets/ensemble-flanelle-1.jpg" },
+    cardMedia: { type: "image", src: "jall1.jpeg" },
     gallery: [
-      { type: "image", src: "jall1.jpg" },
-       { type: "image", src: "jall2.jpg" },
-        { type: "image", src: "jall3.jpg" },
-        { type: "image", src: "jall4.jpg" },
-        { type: "image", src: "jall5.jpg" },
-        { type: "image", src: "jall6.jpg" },
-        { type: "image", src: "jall7.jpg" }
+      { type: "image", src: "jall1.jpeg" },
+       { type: "image", src: "jall2.jpeg" },
+        { type: "image", src: "jall3.jpeg" },
+        { type: "image", src: "jall4.jpeg" },
+        { type: "image", src: "jall5.jpeg" },
+        { type: "image", src: "jall6.jpeg" },
+        { type: "image", src: "jall7.jpeg" }
     ],
     sizes: ["Jabador · 165 à 187 cm", "Farajiya longue · 165 à 187 cm"],
     soldOut: [],
