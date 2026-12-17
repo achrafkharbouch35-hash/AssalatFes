@@ -63,7 +63,7 @@
   });
 
   // Jabador à porter sous la djellaba
-  COLORS["jabador-sous-djellaba"] = [["Blanc","jb1.jpg","#f3f0e6"],["Noir","jb2.jpg","#17181d"]];
+  COLORS["jabador-sous-djellaba"] = [["Blanc","jb1.jpeg","#f3f0e6"],["Noir","jb2.jpeg","#17181d"]];
   PRODUCTS.unshift({
     id: "jabador-sous-djellaba", name: "Jabador sous Djellaba", cat: "jabador",
     pieces: "Jabador", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
