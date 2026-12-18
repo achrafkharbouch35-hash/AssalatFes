@@ -180,8 +180,7 @@ const PRODUCTS = [
     gallery: [
       { type: "image", src: "jal1.jpeg" },
       { type: "image", src: "jal2.jpeg" },
-       { type: "image", src: "jal3.jpeg" },
-       { type: "video", src: "jal.mp4" }
+       { type: "image", src: "jal3.jpeg" }
     ],
     sizes: ["165 à 187 cm"],
     soldOut: [],
@@ -202,7 +201,7 @@ const PRODUCTS = [
     price: 540,
     badge: "Nouveau",
     tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "jell1.jpeg" },
+    cardMedia: { type: "image", src: "jell7.jpeg" },
     gallery: [
       { type: "image", src: "jell1.jpeg" },
       { type: "image", src: "jell2.jpeg" },
@@ -241,8 +240,7 @@ const PRODUCTS = [
         { type: "image", src: "jel5.jpeg" },
         { type: "image", src: "jel6.jpeg" },
         { type: "image", src: "jel7.jpeg" },
-        { type: "image", src: "jel8.jpeg" },
-       { type: "video", src: "jel.mp4" }
+        { type: "image", src: "jel8.jpeg" }
     ],
     sizes: ["165 à 187 cm"],
     soldOut: [],
