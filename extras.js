@@ -64,11 +64,11 @@
   });
   
 // Djellaba Swidi Chaara d'été  (à coller dans extras.js, avant le bloc "Réparations du catalogue")
-  COLORS["djellaba-swidi-chaara"] = [["Crème et bordeaux","sw1.jpg","#8a1f35"],["Crème et noir","sw2.jpg","#2a2a2d"],["Écru","sw3.jpg","#ece3c8"],["Blanc cassé et doré","sw4.jpg","#c9a45a"],["Blanc cassé, broderie dorée","sw5.jpg","#d8c08a"],["Vert sapin","sw6.jpg","#1f5a43"],["Bordeaux","sw7.jpg","#7e1f2f"],["Noir","sw8.jpg","#17171a"]];
+  COLORS["djellaba-swidi-chaara"] = [["Crème et bordeaux","sw1.jpeg","#8a1f35"],["Crème et noir","sw2.jpeg","#2a2a2d"],["Écru","sw3.jpeg","#ece3c8"],["Blanc cassé et doré","sw4.jpeg","#c9a45a"],["Blanc cassé, broderie dorée","sw5.jpeg","#d8c08a"],["Vert sapin","sw6.jpeg","#1f5a43"],["Bordeaux","sw7.jpeg","#7e1f2f"],["Noir","sw8.jpeg","#17171a"]];
   PRODUCTS.unshift({
     id: "djellaba-swidi-chaara", name: "Djellaba Swidi Chaara d’été", cat: "djellaba",
     pieces: "Djellaba", price: 400, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "sw3.jpg" },
+    cardMedia: { type: "image", src: "sw1.jpeg" },
     gallery: COLORS["djellaba-swidi-chaara"].map(x => ({ type: "image", src: x[1] })),
     sizes: ["Taille en remarque"], soldOut: [],
     lead: "Une djellaba légère en swidi chaara, idéale pour l’été. Indiquez votre taille complète en remarque.",
@@ -85,18 +85,6 @@
     sizes: ["Taille standard"], soldOut: [],
     lead: "Une djellaba en tissu Habba à rayures, chaude et élégante.",
     details: [["Composition", "Djellaba seule"], ["Tissu", "Habba"], ["Motif", "Rayures"]]
-  });
-
-  // Djellaba Habba laine premium
-  COLORS["djellaba-habba-laine"] = [["Marron","sf1.jpg","#3d2822"],["Gris clair et noir","sf2.jpg","#b9c0c0"],["Noir chiné","sf3.jpg","#333336"],["Doré","sf4.jpg","#c6a86b"],["Bleu marine","sf5.jpg","#24214a"]];
-  PRODUCTS.unshift({
-    id: "djellaba-habba-laine", name: "Djellaba Habba Laine Premium", cat: "djellaba",
-    pieces: "Djellaba", price: 450, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "sf5.jpg" },
-    gallery: COLORS["djellaba-habba-laine"].map(x => ({ type: "image", src: x[1] })),
-    sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
-    lead: "Une djellaba en habba de laine, de qualité supérieure. Indiquez votre taille complète en remarque.",
-    details: [["Composition", "Djellaba seule"], ["Tissu", "Habba de laine"], ["Qualité", "Premium"]]
   });
 
   // Djellaba Mlifa Tweed
