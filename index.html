@@ -13,6 +13,16 @@
 .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-2);transition:background .2s,color .2s}
 .footer-social a:hover,.footer-social a:focus-visible{background:var(--gold);border-color:var(--gold);color:#fff;outline:none}
 .footer-social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Carte Google Maps */
+.map-section{background:var(--sand);border-top:1px solid var(--line)}
+.map-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;align-items:stretch}
+.map-info{display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.map-info h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;color:var(--green)}
+.map-info p{color:var(--muted)}
+.map-frame{position:relative;min-height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--ivory)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){.map-wrap{grid-template-columns:1fr}.map-frame{min-height:300px}}
 </style>
 </head>
 <body>
@@ -29,6 +39,11 @@
 <div class="hero-inner"><h1>L'élégance marocaine, cousue à Fès</h1><p>Des tenues traditionnelles pour le mariage, l'Aïd ou chaque vendredi.</p><a class="btn" href="#categories">Découvrir la collection</a></div></section>
 <section class="section" id="categories"><div class="container"><div class="section-title"><h2>Nos catégories</h2><div class="ornament">✦</div></div><div class="cat-grid"><a class="category-card" href="category.html?cat=jabador"><img src="jaadou.jpeg" alt="Jabador"><div class="category-overlay"><h3>Jabador</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=caftan"><img src="ca1.jpeg" alt="Caftan"><div class="category-overlay"><h3>Caftan</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=djellaba"><img src="jall1.jpeg" alt="Djellaba"><div class="category-overlay"><h3>Djellaba</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=gandoura"><img src="andoua.jpeg" alt="Gandoura"><div class="category-overlay"><h3>Gandoura</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=accessoires"><img src="sel1.jpg" alt="Accessoires"><div class="category-overlay"><h3>Accessoires</h3><span>Voir les modèles</span></div></a></div></div></section>
 <section class="section" id="catalogue"><div class="container"><div class="section-title"><h2>Meilleures ventes</h2><div class="ornament">✦</div></div><div class="grid" id="grid" data-best></div></div></section>
+<section class="section map-section" id="boutique"><div class="container"><div class="section-title"><h2>Notre boutique</h2><div class="ornament">✦</div></div>
+<div class="map-wrap">
+<div class="map-info"><h3>Asala Fès — أصالة فاس</h3><p>Hay Najah, Casablanca</p><p>Venez essayer nos tenues en boutique ou commandez en ligne avec paiement à la livraison.</p><a class="btn dark" href="https://maps.app.goo.gl/hZbA3BAg5u7kyzFfA?g_st=aw" target="_blank" rel="noopener">Itinéraire</a></div>
+<div class="map-frame"><iframe src="https://www.google.com/maps?cid=9837804221864553026&amp;output=embed" title="Carte : boutique AssalatFes" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></div></section>
 </main>
 <footer class="footer"><div class="container">
 <div class="footer-social">
