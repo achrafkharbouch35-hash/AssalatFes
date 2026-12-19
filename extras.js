@@ -40,18 +40,18 @@
     details: [["Matière", "Cuir"], ["Forme", "Bout pointu"], ["Pointure", "À préciser à la commande"]]
   });
 
-  // Farajiya sous djellaba
-  COLORS["farajiya-sous-djellaba"] = [["Blanc et doré","fa1.jpg","#c9a45a"],["Noir","fa2.jpg","#17171a"],["Crème et argenté","fa2.jpg","#e6dfc9"],["Lilas et argenté","fa2.jpg","#cfc6e0"]];
+ // ===== Farajiya sous djellaba — 230 DH (fa1 en .jpeg, fa2 en .jpg) =====
+  COLORS["farajiya-sous-djellaba"] = [["Blanc et doré","fa1.jpeg","#c9a45a"],["Noir","fa2.jpg","#17171a"],["Crème et argenté","fa2.jpg","#e6dfc9"],["Lilas et argenté","fa2.jpg","#cfc6e0"]];
   PRODUCTS.unshift({
     id: "farajiya-sous-djellaba", name: "Farajiya sous Djellaba", cat: "jabador",
     pieces: "Farajiya", price: 230, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "fa1.jpg" },
-    gallery: ["fa1.jpg", "fa2.jpg"].map(s => ({ type: "image", src: s })),
+    cardMedia: { type: "image", src: "fa1.jpeg" },
+    gallery: ["fa1.jpeg", "fa2.jpg"].map(s => ({ type: "image", src: s })),
     sizes: ["Taille en remarque"], soldOut: [],
     lead: "Une farajiya à porter sous la djellaba, avec col et plastron brodés. Indiquez votre taille en remarque.",
     details: [["Composition", "Farajiya seule"], ["Usage", "Sous la djellaba"], ["Finitions", "Col et plastron brodés"]]
   });
-
+  
   // Qamis saoudien blanc (pas de couleurs : aucune entrée dans COLORS)
   PRODUCTS.unshift({
     id: "qamis-saoudien-blanc", name: "Qamis Saoudien Blanc", cat: "gandoura",
@@ -81,19 +81,19 @@
     id: "djellaba-habba-rayee", name: "Djellaba Habba à Rayures", cat: "djellaba",
     pieces: "Djellaba", price: 320, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
     cardMedia: { type: "image", src: "hb2.jpg" },
-    gallery: [1, 3, 2, 4].map(n => ({ type: "image", src: "hb" + n + ".jpg" })),
+    gallery: [1, 2].map(n => ({ type: "image", src: "hb" + n + ".jpg" })),
     sizes: ["Taille standard"], soldOut: [],
     lead: "Une djellaba en tissu Habba à rayures, chaude et élégante.",
     details: [["Composition", "Djellaba seule"], ["Tissu", "Habba"], ["Motif", "Rayures"]]
   });
 
   // Djellaba Mlifa Tweed
-  COLORS["djellaba-mlifa-tweed"] = [["Bleu canard","tw1.jpg","#64848b"],["Beige","tw2.jpg","#d3cabc"],["Noir","tw3.jpg","#141416"],["Vert olive","tw4.jpg","#8a7d55"],["Bleu jean","tw5.jpg","#56759c"],["Gris et marine","tw9.jpg","#8d8e93"]];
+  COLORS["djellaba-mlifa-tweed"] = [["Bleu canard","tw1.jpeg","#64848b"],["Beige","tw2.jpeg","#d3cabc"],["Noir","tw3.jpeg","#141416"],["Vert olive","tw4.jpeg","#8a7d55"],["Bleu jean","tw5.jpeg","#56759c"],["Gris et marine","tw6.jpeg","#8d8e93"]];
   PRODUCTS.unshift({
     id: "djellaba-mlifa-tweed", name: "Djellaba Mlifa Tweed Premium", cat: "djellaba",
     pieces: "Djellaba", price: 370, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "tw1.jpg" },
-    gallery: [1, 2, 6, 3, 10, 4, 7, 5, 8, 9].map(n => ({ type: "image", src: "tw" + n + ".jpg" })),
+    cardMedia: { type: "image", src: "tw1.jpeg" },
+    gallery: [1, 2, 6, 3, 10, 4, 7, 5, 8, 9].map(n => ({ type: "image", src: "tw" + n + ".jpeg" })),
     sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
     lead: "Une djellaba en mlifa tweed de qualité supérieure. Indiquez votre taille complète en remarque.",
     details: [["Composition", "Djellaba seule"], ["Tissu", "Mlifa tweed"], ["Qualité", "Premium"]]
