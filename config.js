@@ -4,7 +4,7 @@
 */
 const CONFIG = {
   // URL de déploiement Google Apps Script (se termine par /exec)
-  SCRIPT_URL: "COLLER_ICI_L_URL_DU_SCRIPT_GOOGLE",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzlKdmqz6gkCk9yPwrlmffawLC8dbJVjrgCC9jFIqjeYseYHbAOSdv-QxR2m6jarJbf/exec",
 
   // Numéro WhatsApp de la boutique, format international sans +  (ex : 212600000000)
   WHATSAPP: "212600000000",
