@@ -149,6 +149,130 @@
   });
   if (available.length === 1) sizesEl.children[p.sizes.indexOf(available[0])].click();
 
+  /* ---------- Calculateur de taille : hauteur + poids ----------
+     Pour les produits qui ont de vraies tailles (S, M, L, XL…), les boutons
+     de taille sont remplacés par « Trouver ma taille ». Les autres produits
+     (« Taille unique », « 165 à 187 cm »…) gardent leur affichage normal.
+
+     >>> TABLEAU À ADAPTER À VOS VRAIES MESURES <<<
+     Limites (exclues) de S, M, L, XL, XXL ; au-delà de la dernière = 3XL.
+     Exemple : moins de 165 cm = S, moins de 173 cm = M, etc.
+     La taille proposée est la plus grande des deux (hauteur ou poids). */
+  const SIZE_ORDER = ["S", "M", "L", "XL", "XXL", "3XL"];
+  const HEIGHT_LIMITS = [165, 173, 181, 188, 196];   // cm
+  const WEIGHT_LIMITS = [60, 71, 81, 91, 101];       // kg
+
+  let finder = null;
+  if (p.sizes.filter(s => SIZE_ORDER.includes(s)).length >= 2) finder = initSizeFinder();
+
+  function initSizeFinder() {
+    const st = document.createElement("style");
+    st.textContent =
+      ".sf-btn{display:block;width:100%;padding:.9rem 1rem;margin-bottom:1.3rem;border:1px solid var(--green);color:var(--green);background:#fff;border-radius:var(--radius);letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;transition:.25s}" +
+      ".sf-btn:hover{background:var(--green);color:#fff}" +
+      ".sf-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:var(--sand);border-radius:12px;margin:0 0 1.2rem}" +
+      ".sf-seg button{padding:.7rem;border-radius:9px;font-size:.85rem;letter-spacing:.08em;font-weight:500;color:var(--muted)}" +
+      ".sf-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}" +
+      ".sf-intro{text-align:center;color:var(--muted);margin-bottom:1.1rem}" +
+      ".sf-result{text-align:center;padding:.5rem 0}" +
+      ".sf-result .big{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--green);margin:.4rem 0}" +
+      ".sf-result p{color:var(--muted);margin-bottom:.8rem}" +
+      ".sf-note{color:var(--danger);font-size:.85rem;margin:.2rem 0 .8rem;min-height:1.1rem}" +
+      ".sf-actions{display:grid;gap:.6rem;margin-top:1rem}";
+    document.head.appendChild(st);
+
+    const labelRow = sizesEl.previousElementSibling;           // ligne « Taille / Guide des tailles »
+    labelRow.querySelector("span").innerHTML = 'Taille : <b id="sfSize">à calculer</b>';
+    labelRow.insertAdjacentHTML("afterend", '<button type="button" class="sf-btn" id="sfOpen">Trouver ma taille</button>');
+    sizesEl.style.display = "none";
+    const sfSize = document.getElementById("sfSize");
+    const sfOpen = document.getElementById("sfOpen");
+
+    const fd = document.createElement("dialog");
+    fd.id = "sfDlg";
+    fd.innerHTML = '<div class="dlg-head"><h3>Trouver ma taille</h3><button class="dlg-x" type="button" aria-label="Fermer">×</button></div><div class="dlg-body" id="sfBody"></div>';
+    document.body.appendChild(fd);
+    const body = fd.querySelector("#sfBody");
+    fd.querySelector(".dlg-x").onclick = () => fd.close();
+    fd.addEventListener("click", e => { if (e.target === fd) fd.close(); });
+
+    let unit = "metric";            // metric = cm/kg, imperial = in/lbs
+    let last = null;                // dernières mesures validées {cm, kg}
+
+    const idxFor = (v, limits) => { const i = limits.findIndex(l => v < l); return i === -1 ? SIZE_ORDER.length - 1 : i; };
+    const isAvailable = i => available.includes(SIZE_ORDER[i]);
+    const nearestAvailable = i => {
+      for (let k = i; k < SIZE_ORDER.length; k++) if (isAvailable(k)) return k;
+      for (let k = i - 1; k >= 0; k--) if (isAvailable(k)) return k;
+      return -1;
+    };
+
+    function formView(err, hv, wv) {
+      const m = unit === "metric";
+      body.innerHTML =
+        '<p class="sf-intro">Renseignez vos mensurations, nous calculons votre taille idéale.</p>' +
+        '<div class="sf-seg"><button type="button" data-u="metric" class="' + (m ? "on" : "") + '">CM / KG</button>' +
+        '<button type="button" data-u="imperial" class="' + (!m ? "on" : "") + '">IN / LBS</button></div>' +
+        '<div class="f-row">' +
+        '<div class="f"><label>Votre hauteur (' + (m ? "cm" : "in") + ')</label><input id="sfH" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? "178" : "70") + '" value="' + (hv || "") + '"></div>' +
+        '<div class="f"><label>Votre poids (' + (m ? "kg" : "lbs") + ')</label><input id="sfW" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? "80" : "176") + '" value="' + (wv || "") + '"></div>' +
+        '</div><div class="sf-note">' + (err || "") + '</div>' +
+        '<button type="button" class="btn dark order-btn" id="sfGo">Continuer</button>';
+      body.querySelectorAll(".sf-seg button").forEach(b => b.onclick = () => {
+        const h = body.querySelector("#sfH").value, w = body.querySelector("#sfW").value;
+        unit = b.dataset.u;
+        const ch = h ? (unit === "imperial" ? (h / 2.54).toFixed(1) : Math.round(h * 2.54)) : "";
+        const cw = w ? (unit === "imperial" ? Math.round(w / 0.45359237) : Math.round(w * 0.45359237)) : "";
+        formView("", ch, cw);
+      });
+      body.querySelector("#sfGo").onclick = go;
+      body.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") go(); }));
+    }
+
+    function go() {
+      const hv = body.querySelector("#sfH").value, wv = body.querySelector("#sfW").value;
+      const h = parseFloat(hv), w = parseFloat(wv);
+      if (!(h > 0) || !(w > 0)) return formView("Renseignez votre hauteur et votre poids.", hv, wv);
+      const cm = unit === "imperial" ? h * 2.54 : h;
+      const kg = unit === "imperial" ? w * 0.45359237 : w;
+      if (cm < 120 || cm > 230 || kg < 30 || kg > 220)
+        return formView("Valeurs inhabituelles : vérifiez votre hauteur et votre poids.", hv, wv);
+
+      const wanted = Math.max(idxFor(cm, HEIGHT_LIMITS), idxFor(kg, WEIGHT_LIMITS));
+      const got = nearestAvailable(wanted);
+      if (got === -1) {
+        body.innerHTML = '<div class="sf-result"><p>Ce modèle n\'est plus disponible dans votre taille. Écrivez-nous sur WhatsApp, nous ferons le nécessaire.</p></div>';
+        return;
+      }
+      const note = got !== wanted
+        ? "La taille " + SIZE_ORDER[wanted] + " n'est pas disponible pour ce modèle. La plus proche est " + SIZE_ORDER[got] + "."
+        : "D'après " + Math.round(cm) + " cm et " + Math.round(kg) + " kg.";
+      body.innerHTML =
+        '<div class="sf-result"><p>Votre taille idéale</p><div class="big">' + SIZE_ORDER[got] + '</div><p>' + note + '</p>' +
+        '<div class="sf-actions"><button type="button" class="btn dark order-btn" id="sfPick">Choisir la taille ' + SIZE_ORDER[got] + '</button>' +
+        '<button type="button" class="btn ghost" id="sfBack" style="color:var(--green)">Modifier mes mensurations</button></div></div>';
+      body.querySelector("#sfBack").onclick = () => formView("", hv, wv);
+      body.querySelector("#sfPick").onclick = () => {
+        const sz = SIZE_ORDER[got], c = Math.round(cm), k = Math.round(kg);
+        sizesEl.children[p.sizes.indexOf(sz)].click();        // sélectionne la taille (comme avant)
+        size = sz + " (" + c + " cm · " + k + " kg)";         // la commande et le panier gardent les mesures
+        last = { cm: c, kg: k };
+        sfSize.textContent = size;
+        sfOpen.textContent = "Recalculer ma taille";
+        hint.textContent = "";
+        fd.close();
+      };
+    }
+
+    function open() {
+      unit = "metric";
+      formView("", last ? last.cm : "", last ? last.kg : "");
+      if (!fd.open) fd.showModal();
+    }
+    sfOpen.onclick = open;
+    return { open };
+  }
+
   const qtyEl = document.getElementById("qty");
   document.getElementById("minus").onclick = () => { qty = Math.max(1, qty - 1); qtyEl.textContent = qty; };
   document.getElementById("plus").onclick = () => { qty = Math.min(10, qty + 1); qtyEl.textContent = qty; };
@@ -162,6 +286,11 @@ const addCartBtn = document.getElementById("addCartBtn");
 
 addCartBtn.addEventListener("click", () => {
   if (!size) {
+    if (finder) {
+      hint.textContent = "Indiquez votre hauteur et votre poids pour trouver votre taille.";
+      finder.open();
+      return;
+    }
     hint.textContent = "Veuillez choisir une taille.";
     sizesEl.scrollIntoView({
       behavior: "smooth",
@@ -189,7 +318,14 @@ addCartBtn.addEventListener("click", () => {
 
   /* ---------- Formulaire de commande ---------- */
   orderBtn.onclick = () => {
-    if (!size) { hint.textContent = "Veuillez choisir une taille."; sizesEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!size) {
+      if (finder) {
+        hint.textContent = "Indiquez votre hauteur et votre poids pour trouver votre taille.";
+        finder.open();
+        return;
+      }
+      hint.textContent = "Veuillez choisir une taille."; sizesEl.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+    }
     openForm();
   };
   document.getElementById("dlgClose").onclick = () => dlg.close();
