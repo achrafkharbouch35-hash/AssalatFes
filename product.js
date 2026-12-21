@@ -132,9 +132,21 @@
     sx = null;
   });
 
-  /* ---------- Tailles / quantité ---------- */
+  /* ---------- Tailles / mensurations ---------- */
   const sizesEl = document.getElementById("sizes");
   const hint = document.getElementById("hint");
+  let variant = null;   // bouton choisi (taille ou modèle)
+  let meas = null;      // mensurations du client, ex. "178 cm · 80 kg"
+  let finder = null;
+
+  // `size` = ce qui part au panier, à la commande, sur WhatsApp et dans Google Sheets
+  function refreshSize() {
+    if (!finder) size = variant;
+    else if (finder.mode === "measure") size = !meas ? null : (finder.multi ? (variant ? variant + " · " + meas : null) : meas);
+    else size = (variant && meas) ? variant + (finder.mode === "kids" ? " ans" : "") + " (" + meas + ")" : null;
+    if (finder) finder.refresh();
+  }
+
   p.sizes.forEach(s => {
     const b = document.createElement("button");
     const off = (p.soldOut || []).includes(s);
@@ -142,30 +154,40 @@
     b.className = "size" + (off ? " off" : "");
     b.textContent = s;
     b.onclick = () => {
-      size = s; hint.textContent = "";
+      variant = s; hint.textContent = "";
       [...sizesEl.children].forEach(c => c.classList.toggle("active", c === b));
+      refreshSize();
     };
     sizesEl.appendChild(b);
   });
   if (available.length === 1) sizesEl.children[p.sizes.indexOf(available[0])].click();
 
-  /* ---------- Calculateur de taille : hauteur + poids ----------
-     Pour les produits qui ont de vraies tailles (S, M, L, XL…), les boutons
-     de taille sont remplacés par « Trouver ma taille ». Les autres produits
-     (« Taille unique », « 165 à 187 cm »…) gardent leur affichage normal.
+  /* ---------- Hauteur + poids : tous les produits (sauf les chaussures) ----------
+     • Tailles S, M, L… : le site calcule la taille.
+     • Tailles enfant (4, 6, 8…) : le site propose l'âge correspondant.
+     • Autres (« 165 à 187 cm », « Taille standard »…) : le client renseigne sa
+       hauteur et son poids, ils sont transmis avec la commande.
+     • Babouches (« Pointure ») : inchangé.
 
-     >>> TABLEAU À ADAPTER À VOS VRAIES MESURES <<<
-     Limites (exclues) de S, M, L, XL, XXL ; au-delà de la dernière = 3XL.
-     Exemple : moins de 165 cm = S, moins de 173 cm = M, etc.
-     La taille proposée est la plus grande des deux (hauteur ou poids). */
+     >>> TABLEAUX À ADAPTER À VOS VRAIES MESURES <<< */
   const SIZE_ORDER = ["S", "M", "L", "XL", "XXL", "3XL"];
+  // Adultes : limites (exclues) de S, M, L, XL, XXL ; au-delà = 3XL. La plus grande des deux l'emporte.
   const HEIGHT_LIMITS = [165, 173, 181, 188, 196];   // cm
   const WEIGHT_LIMITS = [60, 71, 81, 91, 101];       // kg
+  // Enfants : [âge, hauteur max exclue (cm), poids max exclu (kg)] ; au-delà = 16
+  const KIDS_TABLE = [[4, 110, 18], [6, 122, 23], [8, 133, 29], [10, 144, 36], [12, 156, 45], [14, 167, 54]];
 
-  let finder = null;
-  if (p.sizes.filter(s => SIZE_ORDER.includes(s)).length >= 2) finder = initSizeFinder();
+  const isShoe = p.sizes.some(s => /pointure/i.test(s));
+  const isStd = p.sizes.filter(s => SIZE_ORDER.includes(s)).length >= 2;
+  const isKids = p.sizes.length >= 2 && p.sizes.every(s => /^\d{1,2}$/.test(s));
+  const fmode = isShoe ? null : isStd ? "std" : isKids ? "kids" : "measure";
+  if (fmode) { finder = initSizeFinder(fmode); refreshSize(); }
 
-  function initSizeFinder() {
+  function initSizeFinder(mode) {
+    const multi = mode === "measure" && p.sizes.length > 1;      // plusieurs modèles à choisir en plus
+    const rm = p.sizes.join(" ").match(/(\d{2,3})\s*à\s*(\d{2,3})\s*cm/);
+    const range = rm ? [+rm[1], +rm[2]] : null;                  // plage de hauteur du modèle, si indiquée
+
     const st = document.createElement("style");
     st.textContent =
       ".sf-btn{display:block;width:100%;padding:.9rem 1rem;margin-bottom:1.3rem;border:1px solid var(--green);color:var(--green);background:#fff;border-radius:var(--radius);letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;transition:.25s}" +
@@ -175,22 +197,29 @@
       ".sf-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}" +
       ".sf-intro{text-align:center;color:var(--muted);margin-bottom:1.1rem}" +
       ".sf-result{text-align:center;padding:.5rem 0}" +
-      ".sf-result .big{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--green);margin:.4rem 0}" +
+      ".sf-result .big{font-family:var(--serif);font-size:4rem;line-height:1.1;color:var(--green);margin:.4rem 0}" +
       ".sf-result p{color:var(--muted);margin-bottom:.8rem}" +
       ".sf-note{color:var(--danger);font-size:.85rem;margin:.2rem 0 .8rem;min-height:1.1rem}" +
-      ".sf-actions{display:grid;gap:.6rem;margin-top:1rem}";
+      ".sf-actions{display:grid;gap:.6rem;margin-top:1rem}" +
+      ".sf-guide{cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:3px;letter-spacing:.05em;text-transform:none}";
     document.head.appendChild(st);
 
-    const labelRow = sizesEl.previousElementSibling;           // ligne « Taille / Guide des tailles »
-    labelRow.querySelector("span").innerHTML = 'Taille : <b id="sfSize">à calculer</b>';
-    labelRow.insertAdjacentHTML("afterend", '<button type="button" class="sf-btn" id="sfOpen">Trouver ma taille</button>');
-    sizesEl.style.display = "none";
-    const sfSize = document.getElementById("sfSize");
-    const sfOpen = document.getElementById("sfOpen");
+    const labelRow = sizesEl.previousElementSibling;             // ligne « Taille / Guide des tailles »
+    const row = document.createElement("div");
+    row.innerHTML =
+      '<div class="field-label"><span>' + (mode === "measure" ? "Mensurations" : "Taille") + ' : <b id="sfSize"></b></span>' +
+      (mode === "std" ? '<a class="sf-guide" id="sfGuide">Guide des tailles</a>' : "") + '</div>' +
+      '<button type="button" class="sf-btn" id="sfOpen"></button>';
+    labelRow.before(row);
+    if (multi) labelRow.querySelector("span").textContent = "Modèle";
+    else { labelRow.style.display = "none"; sizesEl.style.display = "none"; }
+    const sfSize = row.querySelector("#sfSize"), sfOpen = row.querySelector("#sfOpen");
+    const sfGuide = row.querySelector("#sfGuide");
+    if (sfGuide) sfGuide.onclick = () => document.getElementById("guideLink").onclick();
 
     const fd = document.createElement("dialog");
     fd.id = "sfDlg";
-    fd.innerHTML = '<div class="dlg-head"><h3>Trouver ma taille</h3><button class="dlg-x" type="button" aria-label="Fermer">×</button></div><div class="dlg-body" id="sfBody"></div>';
+    fd.innerHTML = '<div class="dlg-head"><h3>' + (mode === "measure" ? "Mes mensurations" : "Trouver ma taille") + '</h3><button class="dlg-x" type="button" aria-label="Fermer">×</button></div><div class="dlg-body" id="sfBody"></div>';
     document.body.appendChild(fd);
     const body = fd.querySelector("#sfBody");
     fd.querySelector(".dlg-x").onclick = () => fd.close();
@@ -198,24 +227,38 @@
 
     let unit = "metric";            // metric = cm/kg, imperial = in/lbs
     let last = null;                // dernières mesures validées {cm, kg}
+    const lim = mode === "kids" ? { cm: [70, 190], kg: [8, 100] } : { cm: [120, 230], kg: [30, 220] };
 
-    const idxFor = (v, limits) => { const i = limits.findIndex(l => v < l); return i === -1 ? SIZE_ORDER.length - 1 : i; };
-    const isAvailable = i => available.includes(SIZE_ORDER[i]);
-    const nearestAvailable = i => {
-      for (let k = i; k < SIZE_ORDER.length; k++) if (isAvailable(k)) return k;
-      for (let k = i - 1; k >= 0; k--) if (isAvailable(k)) return k;
-      return -1;
-    };
+    const idxFor = (v, limits) => { const i = limits.findIndex(l => v < l); return i === -1 ? limits.length : i; };
+    const isAvail = s => available.includes(s);
+
+    // renvoie { wanted, got } (libellés des boutons) ou got = null si plus rien de disponible
+    function compute(cm, kg) {
+      if (mode === "kids") {
+        const ages = KIDS_TABLE.map(r => r[0]).concat(16);
+        const wi = Math.max(idxFor(cm, KIDS_TABLE.map(r => r[1])), idxFor(kg, KIDS_TABLE.map(r => r[2])));
+        const wanted = ages[wi];
+        const nums = available.map(Number).sort((a, b) => a - b);
+        const got = nums.find(n => n >= wanted) ?? nums.slice().reverse().find(n => n <= wanted);
+        return { wanted: String(wanted), got: got === undefined ? null : String(got) };
+      }
+      const wi = Math.max(idxFor(cm, HEIGHT_LIMITS), idxFor(kg, WEIGHT_LIMITS));
+      let gi = -1;
+      for (let k = wi; k < SIZE_ORDER.length && gi < 0; k++) if (isAvail(SIZE_ORDER[k])) gi = k;
+      for (let k = wi - 1; k >= 0 && gi < 0; k--) if (isAvail(SIZE_ORDER[k])) gi = k;
+      return { wanted: SIZE_ORDER[wi], got: gi < 0 ? null : SIZE_ORDER[gi] };
+    }
+    const lbl = s => mode === "kids" ? s + " ans" : s;
 
     function formView(err, hv, wv) {
       const m = unit === "metric";
       body.innerHTML =
-        '<p class="sf-intro">Renseignez vos mensurations, nous calculons votre taille idéale.</p>' +
+        '<p class="sf-intro">' + (mode === "measure" ? "Indiquez votre hauteur et votre poids, nous préparerons votre commande à vos mesures." : "Renseignez vos mensurations, nous calculons votre taille idéale" + (mode === "kids" ? " (taille de l'enfant)." : ".")) + '</p>' +
         '<div class="sf-seg"><button type="button" data-u="metric" class="' + (m ? "on" : "") + '">CM / KG</button>' +
         '<button type="button" data-u="imperial" class="' + (!m ? "on" : "") + '">IN / LBS</button></div>' +
         '<div class="f-row">' +
-        '<div class="f"><label>Votre hauteur (' + (m ? "cm" : "in") + ')</label><input id="sfH" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? "178" : "70") + '" value="' + (hv || "") + '"></div>' +
-        '<div class="f"><label>Votre poids (' + (m ? "kg" : "lbs") + ')</label><input id="sfW" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? "80" : "176") + '" value="' + (wv || "") + '"></div>' +
+        '<div class="f"><label>' + (mode === "kids" ? "Hauteur de l'enfant" : "Votre hauteur") + ' (' + (m ? "cm" : "in") + ')</label><input id="sfH" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? (mode === "kids" ? "120" : "178") : (mode === "kids" ? "47" : "70")) + '" value="' + (hv || "") + '"></div>' +
+        '<div class="f"><label>' + (mode === "kids" ? "Poids de l'enfant" : "Votre poids") + ' (' + (m ? "kg" : "lbs") + ')</label><input id="sfW" type="number" inputmode="decimal" min="1" step="any" placeholder="' + (m ? (mode === "kids" ? "25" : "80") : (mode === "kids" ? "55" : "176")) + '" value="' + (wv || "") + '"></div>' +
         '</div><div class="sf-note">' + (err || "") + '</div>' +
         '<button type="button" class="btn dark order-btn" id="sfGo">Continuer</button>';
       body.querySelectorAll(".sf-seg button").forEach(b => b.onclick = () => {
@@ -232,34 +275,44 @@
     function go() {
       const hv = body.querySelector("#sfH").value, wv = body.querySelector("#sfW").value;
       const h = parseFloat(hv), w = parseFloat(wv);
-      if (!(h > 0) || !(w > 0)) return formView("Renseignez votre hauteur et votre poids.", hv, wv);
+      if (!(h > 0) || !(w > 0)) return formView("Renseignez la hauteur et le poids.", hv, wv);
       const cm = unit === "imperial" ? h * 2.54 : h;
       const kg = unit === "imperial" ? w * 0.45359237 : w;
-      if (cm < 120 || cm > 230 || kg < 30 || kg > 220)
-        return formView("Valeurs inhabituelles : vérifiez votre hauteur et votre poids.", hv, wv);
+      if (cm < lim.cm[0] || cm > lim.cm[1] || kg < lim.kg[0] || kg > lim.kg[1])
+        return formView("Valeurs inhabituelles : vérifiez la hauteur et le poids.", hv, wv);
+      const c = Math.round(cm), k = Math.round(kg), text = c + " cm · " + k + " kg";
+      const done = () => { meas = text; last = { cm: c, kg: k }; };
 
-      const wanted = Math.max(idxFor(cm, HEIGHT_LIMITS), idxFor(kg, WEIGHT_LIMITS));
-      const got = nearestAvailable(wanted);
-      if (got === -1) {
-        body.innerHTML = '<div class="sf-result"><p>Ce modèle n\'est plus disponible dans votre taille. Écrivez-nous sur WhatsApp, nous ferons le nécessaire.</p></div>';
+      if (mode === "measure") {
+        let note = "Nous préparerons votre commande à ces mesures.";
+        if (range) note = (c >= range[0] && c <= range[1])
+          ? "Ce modèle est taillé pour " + range[0] + " à " + range[1] + " cm : il vous convient."
+          : "Ce modèle est taillé pour " + range[0] + " à " + range[1] + " cm. Votre hauteur est en dehors : écrivez-nous sur WhatsApp avant de commander.";
+        body.innerHTML =
+          '<div class="sf-result"><p>Vos mensurations</p><div class="big" style="font-size:2.4rem">' + text + '</div><p>' + note + '</p>' +
+          '<div class="sf-actions"><button type="button" class="btn dark order-btn" id="sfPick">Valider mes mensurations</button>' +
+          '<button type="button" class="btn ghost" id="sfBack" style="color:var(--green)">Modifier</button></div></div>';
+        body.querySelector("#sfBack").onclick = () => formView("", hv, wv);
+        body.querySelector("#sfPick").onclick = () => { done(); hint.textContent = ""; refreshSize(); fd.close(); };
         return;
       }
-      const note = got !== wanted
-        ? "La taille " + SIZE_ORDER[wanted] + " n'est pas disponible pour ce modèle. La plus proche est " + SIZE_ORDER[got] + "."
-        : "D'après " + Math.round(cm) + " cm et " + Math.round(kg) + " kg.";
+
+      const r = compute(cm, kg);
+      if (r.got === null) {
+        body.innerHTML = '<div class="sf-result"><p>Ce modèle n\'est plus disponible dans cette taille. Écrivez-nous sur WhatsApp, nous ferons le nécessaire.</p></div>';
+        return;
+      }
+      const note = r.got !== r.wanted
+        ? "La taille " + lbl(r.wanted) + " n'est pas disponible pour ce modèle. La plus proche est " + lbl(r.got) + "."
+        : "D'après " + c + " cm et " + k + " kg.";
       body.innerHTML =
-        '<div class="sf-result"><p>Votre taille idéale</p><div class="big">' + SIZE_ORDER[got] + '</div><p>' + note + '</p>' +
-        '<div class="sf-actions"><button type="button" class="btn dark order-btn" id="sfPick">Choisir la taille ' + SIZE_ORDER[got] + '</button>' +
-        '<button type="button" class="btn ghost" id="sfBack" style="color:var(--green)">Modifier mes mensurations</button></div></div>';
+        '<div class="sf-result"><p>' + (mode === "kids" ? "Taille conseillée" : "Votre taille idéale") + '</p><div class="big">' + lbl(r.got) + '</div><p>' + note + '</p>' +
+        '<div class="sf-actions"><button type="button" class="btn dark order-btn" id="sfPick">Choisir la taille ' + lbl(r.got) + '</button>' +
+        '<button type="button" class="btn ghost" id="sfBack" style="color:var(--green)">Modifier</button></div></div>';
       body.querySelector("#sfBack").onclick = () => formView("", hv, wv);
       body.querySelector("#sfPick").onclick = () => {
-        const sz = SIZE_ORDER[got], c = Math.round(cm), k = Math.round(kg);
-        sizesEl.children[p.sizes.indexOf(sz)].click();        // sélectionne la taille (comme avant)
-        size = sz + " (" + c + " cm · " + k + " kg)";         // la commande et le panier gardent les mesures
-        last = { cm: c, kg: k };
-        sfSize.textContent = size;
-        sfOpen.textContent = "Recalculer ma taille";
-        hint.textContent = "";
+        done();
+        sizesEl.children[p.sizes.indexOf(r.got)].click();        // sélectionne la taille et met à jour `size`
         fd.close();
       };
     }
@@ -270,7 +323,13 @@
       if (!fd.open) fd.showModal();
     }
     sfOpen.onclick = open;
-    return { open };
+
+    function refresh() {
+      sfSize.textContent = mode === "measure" ? (meas || "à renseigner") : (size || "à calculer");
+      sfOpen.textContent = meas ? (mode === "measure" ? "Modifier mes mensurations" : "Recalculer ma taille")
+                                : (mode === "measure" ? "Renseigner ma hauteur et mon poids" : "Trouver ma taille");
+    }
+    return { open, refresh, mode, multi, ready: () => !!meas };
   }
 
   const qtyEl = document.getElementById("qty");
@@ -286,12 +345,12 @@ const addCartBtn = document.getElementById("addCartBtn");
 
 addCartBtn.addEventListener("click", () => {
   if (!size) {
-    if (finder) {
-      hint.textContent = "Indiquez votre hauteur et votre poids pour trouver votre taille.";
+    if (finder && !finder.ready()) {
+      hint.textContent = "Indiquez votre hauteur et votre poids.";
       finder.open();
       return;
     }
-    hint.textContent = "Veuillez choisir une taille.";
+    hint.textContent = finder && finder.multi ? "Veuillez choisir le modèle." : "Veuillez choisir une taille.";
     sizesEl.scrollIntoView({
       behavior: "smooth",
       block: "center"
@@ -319,12 +378,12 @@ addCartBtn.addEventListener("click", () => {
   /* ---------- Formulaire de commande ---------- */
   orderBtn.onclick = () => {
     if (!size) {
-      if (finder) {
-        hint.textContent = "Indiquez votre hauteur et votre poids pour trouver votre taille.";
+      if (finder && !finder.ready()) {
+        hint.textContent = "Indiquez votre hauteur et votre poids.";
         finder.open();
         return;
       }
-      hint.textContent = "Veuillez choisir une taille."; sizesEl.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+      hint.textContent = finder && finder.multi ? "Veuillez choisir le modèle." : "Veuillez choisir une taille."; sizesEl.scrollIntoView({ behavior: "smooth", block: "center" }); return;
     }
     openForm();
   };
