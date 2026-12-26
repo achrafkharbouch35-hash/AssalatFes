@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssalatFes — Tenues marocaines pour homme</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+<style>
+/* Réseaux sociaux dans le footer */
+.footer-social{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 18px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-2);transition:background .2s,color .2s}
+.footer-social a:hover,.footer-social a:focus-visible{background:var(--gold);border-color:var(--gold);color:#fff;outline:none}
+.footer-social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Carte Google Maps */
+.map-section{background:var(--sand);border-top:1px solid var(--line)}
+.map-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;align-items:stretch}
+.map-info{display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.map-info h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;color:var(--green)}
+.map-info p{color:var(--muted)}
+.map-frame{position:relative;min-height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--ivory)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){.map-wrap{grid-template-columns:1fr}.map-frame{min-height:300px}}
+</style>
+</head>
+<body>
+<div class="announce">Confection artisanale à Fès · Paiement à la livraison · Livraison partout au Maroc</div>
+<header class="site-header"><div class="container header-row">
+<button class="burger" aria-label="Menu">☰</button>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="category.html?cat=jabador">Jabador</a><a href="category.html?cat=caftan">Caftan</a><a href="category.html?cat=djellaba">Djellaba</a><a href="category.html?cat=ensembles">Ensembles</a><a href="category.html?cat=gandoura">Gandoura</a><a href="category.html?cat=accessoires">Accessoires</a></nav>
+<a class="logo" href="index.html"><b>AssalatFes</b><small>أصالة فاس</small></a>
+<div class="header-actions"><a class="wa-link" data-wa target="_blank" rel="noopener">WhatsApp</a>
+<button class="cart-trigger" type="button" onclick="Cart.open()" aria-label="Ouvrir le panier">♧ <span>Panier</span> <span class="cart-count" id="cartCount">0</span></button></div>
+</div></header>
+<main>
+<section class="hero"><video src="hero.mp4" autoplay muted loop playsinline></video>
+<div class="hero-inner"><h1>L'élégance marocaine, cousue à Fès</h1><p>Des tenues traditionnelles pour le mariage, l'Aïd ou chaque vendredi.</p><a class="btn" href="#categories">Découvrir la collection</a></div></section>
+<section class="section" id="categories"><div class="container"><div class="section-title"><h2>Nos catégories</h2><div class="ornament">✦</div></div><div class="cat-grid"><a class="category-card" href="category.html?cat=jabador"><img src="jaadou.jpeg" alt="Jabador"><div class="category-overlay"><h3>Jabador</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=caftan"><img src="ca1.jpeg" alt="Caftan"><div class="category-overlay"><h3>Caftan</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=djellaba"><img src="jall1.jpeg" alt="Djellaba"><div class="category-overlay"><h3>Djellaba</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=ensembles"><img src="jell1.jpeg" alt="Ensembles"><div class="category-overlay"><h3>Ensembles</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=gandoura"><img src="andoua.jpeg" alt="Gandoura"><div class="category-overlay"><h3>Gandoura</h3><span>Voir les modèles</span></div></a><a class="category-card" href="category.html?cat=accessoires"><img src="sel1.jpg" alt="Accessoires"><div class="category-overlay"><h3>Accessoires</h3><span>Voir les modèles</span></div></a></div></div></section>
+<section class="section" id="catalogue"><div class="container"><div class="section-title"><h2>Meilleures ventes</h2><div class="ornament">✦</div></div><div class="grid" id="grid" data-best></div></div></section>
+<section class="section map-section" id="boutique"><div class="container"><div class="section-title"><h2>Notre boutique</h2><div class="ornament">✦</div></div>
+<div class="map-wrap">
+<div class="map-info"><h3>Asala Fès — أصالة فاس</h3><p>Hay Najah, Casablanca</p><p>Venez essayer nos tenues en boutique ou commandez en ligne avec paiement à la livraison.</p><a class="btn dark" href="https://maps.app.goo.gl/hZbA3BAg5u7kyzFfA?g_st=aw" target="_blank" rel="noopener">Itinéraire</a></div>
+<div class="map-frame"><iframe src="https://www.google.com/maps?cid=9837804221864553026&amp;output=embed" title="Carte : boutique AssalatFes" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container">
+<div class="footer-social">
+<a href="https://www.instagram.com/asalatfes10" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg></a>
+<a href="https://www.tiktok.com/@asalatfes10" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v10.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M15 3c.3 2.4 2 4.1 4.5 4.3"/></svg></a>
+<a href="https://web.facebook.com/profile.php?id=61561641059783" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z"/></svg></a>
+<a href="https://maps.app.goo.gl/hZbA3BAg5u7kyzFfA?g_st=aw" target="_blank" rel="noopener" aria-label="Notre boutique sur Google Maps" title="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+</div>
+<div class="copy">© <span data-year></span> AssalatFes · <a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+</div></footer>
+<dialog id="cartDlg"><div class="dlg-head"><h3>Votre panier</h3><button class="dlg-x" type="button" onclick="Cart.close()">×</button></div><div class="dlg-body" id="cartBody"></div></dialog>
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="cart.js"></script>
+<script src="extras.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
