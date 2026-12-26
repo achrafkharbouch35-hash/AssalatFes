@@ -73,18 +73,6 @@
     details: [["Composition", "Djellaba seule"], ["Tissu", "Habba"], ["Motif", "Rayures"]]
   });
 
-  // Djellaba Habba laine premium
-  COLORS["djellaba-habba-laine"] = [["Marron","sf1.jpg","#3d2822"],["Gris clair et noir","sf2.jpg","#b9c0c0"],["Noir chiné","sf3.jpg","#333336"],["Doré","sf4.jpg","#c6a86b"],["Bleu marine","sf5.jpg","#24214a"]];
-  PRODUCTS.unshift({
-    id: "djellaba-habba-laine", name: "Djellaba Habba Laine Premium", cat: "djellaba",
-    pieces: "Djellaba", price: 450, badge: "Nouveau", tone: ["#efe7d6", "#b8955a"],
-    cardMedia: { type: "image", src: "sf5.jpg" },
-    gallery: COLORS["djellaba-habba-laine"].map(x => ({ type: "image", src: x[1] })),
-    sizes: ["L", "XL", "XXL", "3XL"], soldOut: [],
-    lead: "Une djellaba en habba de laine, de qualité supérieure. Indiquez votre taille complète en remarque.",
-    details: [["Composition", "Djellaba seule"], ["Tissu", "Habba de laine"], ["Qualité", "Premium"]]
-  });
-
   // Jabador à porter sous la djellaba
   COLORS["jabador-sous-djellaba"] = [["Blanc","jb1.jpeg","#f3f0e6"],["Noir","jb2.jpeg","#17181d"]];
   PRODUCTS.unshift({
